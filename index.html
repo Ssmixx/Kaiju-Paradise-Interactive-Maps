@@ -22,9 +22,10 @@
   border-right: 2px solid var(--accent, #888);
   border-bottom: 2px solid var(--accent, #888);
 }
-  .leaflet-popup-content img {
+.leaflet-popup-content img {
   display: block;
-  max-width: 250px;
+  width: 250px;
+  max-width: 100%;
   height: auto;
   border-radius: 4px;
 }
@@ -217,7 +218,7 @@ const groupInfo = {
       name: "Ore Cluster",
       category: "ores",
       pos: [1733, 872],
-      text: "An ore cluster within a cramped walkway. Holding one in your inventory for too long will mutate you into <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Koseki' target='_blank' rel='noopener'>Koseki</a>."",
+      text: "An ore cluster within a cramped walkway. Holding one in your inventory for too long will mutate you into <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Koseki' target='_blank' rel='noopener'>Koseki</a>.",
       img: "Koseki_spawn_secondarycaves_2.png"
     },
   ];
@@ -340,7 +341,14 @@ const GroupedControl = L.Control.extend({
         });
         master.indeterminate = false;
       });
-
+      
+// Re-fit the popup once its image finishes loading
+map.on('popupopen', e => {
+  const img = e.popup.getElement().querySelector('img');
+  if (img && !img.complete) {
+    img.addEventListener('load', () => e.popup.update());
+  }
+});
       // Click the arrow or title to collapse/expand the section
       const toggleCollapse = () => {
         const hidden = list.style.display === 'none';
