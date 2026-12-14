@@ -9,20 +9,26 @@
   <style>
     html, body, #map { height: 100%; margin: 0; background: #222; }
     .leaflet-popup-content img { display: block; max-width: 250px; border-radius: 4px; }
+    .leaflet-control-layers-overlays img { width: 20px; height: 20px; vertical-align: middle; margin-right: 4px; }
   </style>
 </head>
 <body>
 <div id="map"></div>
 <script>
-  // ---------- ICONS ----------
-  // Add more icons here
-  const icons = {
-    bat: L.icon({
-      iconUrl: 'Bat-icon.png',
-      iconSize: [40, 40],      // width, height in pixels (adjust to taste)
-      iconAnchor: [20, 20],    // center of the icon sits on the location
-      popupAnchor: [0, -20]    // popup appears just above the icon
-    })
+  // ---------- CATEGORIES ----------
+  // One entry per type of pin. The key (bat, coffee...) is what you use in "category" below.
+  // label = name shown in the filter list, icon = file in your images folder.
+  const categories = {
+    bat: {
+      label: "Bat Spawns",
+      icon: "Bat_icon.png",
+      size: [40, 40]
+    },
+    coffee: {
+      label: "Coffee Spawns",
+      icon: "Coffee_icon.png",
+      size: [40, 40]
+    }
   };
 
   // ---------- PINS ----------
@@ -30,10 +36,17 @@
   const locations = [
     {
       name: "Bat",
-      pos: [1945, 1213],                 
-      text: "A bat on the bottommost shelf",
-      img: "Bat_spawn_cafeconnectorcaves_1.png",
-      icon: "bat"
+      category: "bat",
+      pos: [1955, 1209],
+      text: "A Bat spawn on the bottom shelf of a metal rack.",
+      img: "Bat_spawn_cafeconnectorcaves_1.png"
+    },
+    {
+      name: "Coffee Spawn",
+      category: "coffee",
+      pos: [1892, 1106],
+      text: "A Coffee spawn on a stack of crates.",
+      img: "Coffee_spawn_cafeconnectorcaves_1.png"
     }
   ];
 
@@ -53,13 +66,39 @@
     map.fitBounds(bounds);
     map.setMaxBounds([[-h * 0.25, -w * 0.25], [h * 1.25, w * 1.25]]);
 
+    // Build one layer group + one icon per category
+    const groups = {};
+    const icons = {};
+    const overlays = {};
+
+    for (const key in categories) {
+      const c = categories[key];
+      const [iw, ih] = c.size;
+      icons[key] = L.icon({
+        iconUrl: c.icon,
+        iconSize: c.size,
+        iconAnchor: [iw / 2, ih / 2],
+        popupAnchor: [0, -ih / 2]
+      });
+      groups[key] = L.layerGroup().addTo(map);   // visible by default
+      // The label can include the icon image so users see what they're toggling
+      overlays[`<img src="${c.icon}" alt=""> ${c.label}`] = groups[key];
+    }
+
+    // Add each pin to its category's group
     locations.forEach(loc => {
+      if (!groups[loc.category]) {
+        console.warn("Unknown category:", loc.category, "on pin", loc.name);
+        return;
+      }
       const imgHtml = loc.img ? `<img src="${loc.img}" alt="${loc.name}">` : "";
-      const options = icons[loc.icon] ? { icon: icons[loc.icon] } : {};
-      L.marker(loc.pos, options).addTo(map).bindPopup(
-        `<h3 style="margin:0 0 6px">${loc.name}</h3>${imgHtml}<p>${loc.text}</p>`
-      );
+      L.marker(loc.pos, { icon: icons[loc.category] })
+        .bindPopup(`<h3 style="margin:0 0 6px">${loc.name}</h3>${imgHtml}<p>${loc.text}</p>`)
+        .addTo(groups[loc.category]);
     });
+
+    // The filter panel (collapsed: false keeps it open instead of hiding behind an icon)
+    L.control.layers(null, overlays, { collapsed: false, position: 'topright' }).addTo(map);
 
     // Click anywhere to see its coordinates (handy for placing pins)
     map.on('click', e => {
