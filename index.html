@@ -8,26 +8,39 @@
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <style>
     html, body, #map { height: 100%; margin: 0; background: #222; }
+    .leaflet-popup-content img { display: block; max-width: 250px; border-radius: 4px; }
   </style>
 </head>
 <body>
 <div id="map"></div>
 <script>
-  // Your pins go here. pos is [y, x] in pixels, measured from the BOTTOM-left.
-  // Click the map to see coordinates for new pins.
+  // ---------- ICONS ----------
+  // Add more icons here
+  const icons = {
+    bat: L.icon({
+      iconUrl: 'images/bat-icon.png',
+      iconSize: [40, 40],      // width, height in pixels (adjust to taste)
+      iconAnchor: [20, 20],    // center of the icon sits on the location
+      popupAnchor: [0, -20]    // popup appears just above the icon
+    })
+  };
+
+  // ---------- PINS ----------
+  // pos is [y, x] in pixels from the BOTTOM-left. Click the map to find coordinates.
   const locations = [
     {
-      name: "Example Pin",
-      pos: [500, 500],
-      text: "Replace me with a real location!",
-      img: ""   // e.g. "images/example.jpg" (leave blank for no image)
+      name: "Bat",
+      pos: [1945, 1213],                 
+      text: "A bat on the bottommost shelf",
+      img: "Bat_spawn_cafeconnectorcaves_1.png",
+      icon: "bat"
     }
   ];
 
-  // Load the image first so we can read its size automatically
-  const img = new Image();
-  img.onload = () => {
-    const w = img.naturalWidth, h = img.naturalHeight;
+  // ---------- MAP SETUP ----------
+  const bgImage = new Image();
+  bgImage.onload = () => {
+    const w = bgImage.naturalWidth, h = bgImage.naturalHeight;
 
     const map = L.map('map', {
       crs: L.CRS.Simple,
@@ -41,9 +54,10 @@
     map.setMaxBounds([[-h * 0.25, -w * 0.25], [h * 1.25, w * 1.25]]);
 
     locations.forEach(loc => {
-      const imgHtml = loc.img ? `<img src="${loc.img}" style="max-width:250px"><br>` : "";
-      L.marker(loc.pos).addTo(map).bindPopup(
-        `<h3>${loc.name}</h3>${imgHtml}<p>${loc.text}</p>`
+      const imgHtml = loc.img ? `<img src="${loc.img}" alt="${loc.name}">` : "";
+      const options = icons[loc.icon] ? { icon: icons[loc.icon] } : {};
+      L.marker(loc.pos, options).addTo(map).bindPopup(
+        `<h3 style="margin:0 0 6px">${loc.name}</h3>${imgHtml}<p>${loc.text}</p>`
       );
     });
 
@@ -53,7 +67,7 @@
       L.popup().setLatLng(e.latlng).setContent(`[${y}, ${x}]`).openOn(map);
     });
   };
-  img.src = 'map34.png';
+  bgImage.src = 'map34.png';
 </script>
 </body>
 </html>
