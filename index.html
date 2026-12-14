@@ -78,10 +78,10 @@
 <script>
   
   // ---------- CATEGORIES ----------
-  // One entry per type of pin. The key (bat, coffee...) is what you use in "category" below.
-  // label = name shown in the filter list, icon = file in your images folder.
+  // One entry per type of pin. The key (bat, coffee...) is what to use in "category" below.
+  // label = name shown in the filter list, icon = file in the images folder.
 const categories = {
-  // ----- Humans -----
+  // ----- HUMANS -----
   bat:          { group: "human", label: "Bat Spawns",           icon: "Bat_icon.png",          size: [40, 40], color: "#f24582" },
   bottle:       { group: "human", label: "Bottle Spawns",        icon: "Bottle_icon.png",       size: [40, 40], color: "#f24582" },
   crowbar:      { group: "human", label: "Crowbar Spawns",       icon: "Crowbar_icon.png",      size: [40, 40], color: "#f24582" },
@@ -94,19 +94,20 @@ const categories = {
   medkit:       { group: "human", label: "Medkit Spawns",        icon: "medkit_icon.png",       size: [40, 40], color: "#f24582" },
   flashlight:   { group: "human", label: "Flashlight Spawns",    icon: "Flashlight_icon.png",    size: [40, 40], color: "#f24582" },
 
-  // ----- Raytraxians -----
+  // ----- RAYTRAXIANS -----
   bucket:       { group: "ray",   label: "Bucket Spawns",        icon: "Bucket_icon.png",       size: [40, 40], color: "#10c7f9" },
   crystals:     { group: "ray",   label: "Crystal Clusters",     icon: "Crystals_icon.png",     size: [40, 40], color: "#10c7f9" },
+  fedora:       { group: "ray",   label: "Fedora/Headphones Spawns",     icon: "Fedora_icon",     size: [40, 40], color: "#10c7f9" },
   ores:         { group: "ray",   label: "Ore Clusters",         icon: "Koseki_icon.png",       size: [40, 40], color: "#10c7f9" },
   toxicbarrels: { group: "ray",   label: "Toxic Barrels",        icon: "toxicbarrels_icon.png", size: [40, 40], color: "#10c7f9" },
 
-  // ----- Both -----
+  // ----- BOTH -----
   coffee:         { group: "both", label: "Coffee Spawns",       icon: "Coffee_icon.png",       size: [40, 40], color: "#f1c94f" },
   vendingmachine: { group: "both", label: "Vending Machines",    icon: "vending_icon.png",      size: [40, 40], color: "#f1c94f" },
   hazmat:         { group: "both", label: "Hazmat Suits",        icon: "Hazmat_icon.png",       size: [40, 40], color: "#f1c94f" }
 };
 
-// Section names shown in the sidebar (the keys must match the "group" values above)
+// SECTION NAMES IN SIDEBAR (Keys must match the "group" values above)
 const groupInfo = {
   human: { label: "Humans" },
   ray:   { label: "Raytraxians" },
@@ -114,8 +115,11 @@ const groupInfo = {
 };
 
   // ---------- PINS ----------
-  // pos is [y, x] in pixels from the BOTTOM-left. Click the map to find coordinates.
+  // POS IS [Y,X] IN PIXELS FROM THE BOTTOM LEFT. 
   const locations = [
+    
+// CRYSTAL CAVES
+    // SECONDARY CAVES 
     {
       name: "Bat Spawn",
       category: "bat",
@@ -220,6 +224,106 @@ const groupInfo = {
       pos: [1733, 872],
       text: "An ore cluster within a cramped walkway. Holding one in your inventory for too long will mutate you into <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Koseki' target='_blank' rel='noopener'>Koseki</a>.",
       img: "Koseki_spawn_secondarycaves_2.png"
+    },
+    
+      // PRIMARY CAVES
+    {
+      name: "Bucket Spawn",
+      category: "bucket",
+      pos: [2312, 183],
+      text: "A bucket atop a stalagmite. Stepping onto one and failing to remove it from your head will mutate you into a <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Catte' target='_blank' rel='noopener'>Catte</a> (<a href='https://kaijuparadiseofficial.miraheze.org/wiki/Buck' target='_blank' rel='noopener'>Buck</a> during <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Events#tabber-Blackout' target='_blank' rel='noopener'>Blackouts</a>).",
+      img: "Bucket_spawn_primarycaves_1.png"
+    },
+    {
+      name: "Ore Cluster",
+      category: "ores",
+      pos: [1733, 872],
+      text: "An ore cluster below a shattered window. Holding one in your inventory for too long will mutate you into <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Koseki' target='_blank' rel='noopener'>Koseki</a>.",
+      img: "Koseki_spawn_primarycaves_2.png"
+    },
+    {
+      name: "Medkit Spawn",
+      category: "medkit",
+      pos: [2763, 189],
+      text: "A Medkit spawn on the floor.",
+      img: "Medkit_spawn_primarycaves_1.png"
+    },
+    {
+      name: "Ore Cluster",
+      category: "ores",
+      pos: [2926, 603],
+      text: "A few ores are scattered along stalagmites in this area. Holding one in your inventory for too long will mutate you into <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Koseki' target='_blank' rel='noopener'>Koseki</a>.",
+      img: "Koseki_spawn_primarycaves_1.png"
+    },
+    {
+      name: "Machete Spawn",
+      category: "machete",
+      pos: [3102, 263],
+      text: "A Machete spawn wedged into a rock.",
+      img: "Machete_spawn_primarycaves_1.png"
+    },
+    {
+      name: "Crystal Clusters",
+      category: "crystals",
+      pos: [2897, 398],
+      text: "Crystal clusters line the walls and ceilings of the Crystal Caves. Touching one for too long with mutate you into a <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Kaiju' target='_blank' rel='noopener'>Kaiju</a> under normal circumstances, <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Manic' target='_blank' rel='noopener'>Manic</a> during a <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Events#tabber-Power_Outage' target='_blank' rel='noopener'>Power Outage</a>, or a <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Hebi' target='_blank' rel='noopener'>Hebi</a> during a <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Events#tabber-Blackout' target='_blank' rel='noopener'>Blackout</a>.",
+      img: ""
+    },
+      {
+      name: "Fedora/Headphones Spawn",
+      category: "fedora",
+      pos: [3604, 253],
+      text: "A Fedora atop a box. Stepping onto one and failing to remove it from your head will mutate you into a <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Fed' target='_blank' rel='noopener'>Fed</a> (<a href='https://kaijuparadiseofficial.miraheze.org/wiki/Buck' target='_blank' rel='noopener'>Jammer</a> during <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Events#tabber-Blackout' target='_blank' rel='noopener'>Blackouts</a>).",
+      img: "FedJam_spawn_primarycaves_1"
+    },
+    {
+      name: "Flashlight Spawn",
+      category: "flashlight",
+      pos: [3640, 245],
+      text: "A Flashlight spawn on top of a box.",
+      img: "Flashlight_spawn_primarycaves_1.png"
+    },
+    {
+      name: "Knife Spawn",
+      category: "knife",
+      pos: [3675, 353],
+      text: "A Knife spawn lying atop a knocked-over locker.",
+      img: "Knife_spawn_primarycaves_1.png"
+    },
+    {
+      name: "Bucket Spawn",
+      category: "bucket",
+      pos: [2312, 183],
+      text: "A bucket sitting in front of a pillar. Stepping onto one and failing to remove it from your head will mutate you into a <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Catte' target='_blank' rel='noopener'>Catte</a> (<a href='https://kaijuparadiseofficial.miraheze.org/wiki/Buck' target='_blank' rel='noopener'>Buck</a> during <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Events#tabber-Blackout' target='_blank' rel='noopener'>Blackouts</a>).",
+      img: "Bucket_spawn_primarycaves_2.png"
+    },
+    {
+      name: "Nunchuck Spawn",
+      category: "nunchuck",
+      pos: [2875, 1307],
+      text: "A Nunchuck spawn sitting atop a lifted rock.",
+      img: "Nunchuk_spawn_primarycaves_1.png"
+    },
+    {
+      name: "Bottle Spawn",
+      category: "bottle",
+      pos: [2847, 1404],
+      text: "A Bottle spawn on the second lowest shelf of a metal rack.",
+      img: "Bottle_spawn_primarycaves_1.png"
+    },
+    {
+      name: "Vending Machine",
+      category: "vendingmachine",
+      pos: [2848, 1437],
+      text: "A Vending Machine beside the entrance to Waste Disposal.",
+      img: "Vending_spawn_primarycaves_1.png"
+    },
+    {
+      name: "Toxic Barrels",
+      category: "toxicbarrels",
+      pos: [2957, 1473],
+      text: "A few Toxic Barrels sit in this area. Hitting one and promptly standing in the spilt puddles will mutate you into a <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Toxic_Rabbit' target='_blank' rel='noopener'>Toxic Rabbit</a> (<a href='https://kaijuparadiseofficial.miraheze.org/wiki/Nuclear_Rabbit' target='_blank' rel='noopener'>Nuclear Rabbit</a> during <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Events#tabber-Blackout' target='_blank' rel='noopener'>Blackouts</a>).",
+      img: "Vending_spawn_primarycaves_1.png"
     },
   ];
 
@@ -363,7 +467,7 @@ map.on('popupopen', e => {
 });
 new GroupedControl().addTo(map);
     
-    // Click anywhere to see its coordinates (handy for placing pins)
+    // Click anywhere to see coordinates
     map.on('click', e => {
       const y = Math.round(e.latlng.lat), x = Math.round(e.latlng.lng);
       L.popup().setLatLng(e.latlng).setContent(`[${y}, ${x}]`).openOn(map);
