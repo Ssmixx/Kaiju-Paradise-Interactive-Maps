@@ -6,11 +6,41 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-  <style>
-    html, body, #map { height: 100%; margin: 0; background: #222; }
-    .leaflet-popup-content img { display: block; max-width: 250px; border-radius: 4px; }
-    .leaflet-control-layers-overlays img { width: 20px; height: 20px; vertical-align: middle; margin-right: 4px; }
-  </style>
+<style>
+  html, body, #map { height: 100%; margin: 0; background: #222; }
+
+  /* ---------- Dark popups ---------- */
+  .leaflet-popup-content-wrapper,
+  .leaflet-popup-tip {
+    background: #1e1e24;
+    color: #eee;
+    border: 1px solid #10c7f9;       /* popup outline, remove if you don't want it */
+  }
+  .leaflet-popup-content img { display: block; max-width: 250px; border-radius: 4px; }
+  .leaflet-container a.leaflet-popup-close-button { color: #ccc; }
+  .leaflet-container a.leaflet-popup-close-button:hover { color: #fff; }
+
+  /* ---------- Dark category list with outline ---------- */
+  .leaflet-control-layers,
+  .leaflet-touch .leaflet-control-layers {
+    background: #1e1e24;
+    color: #eee;
+    border: 2px solid #ff6fa5;       /* the outline: change color/thickness here */
+    border-radius: 8px;
+    padding: 4px 6px;
+  }
+  .leaflet-control-layers-overlays img {
+    width: 20px; height: 20px; vertical-align: middle; margin-right: 4px;
+  }
+
+  /* ---------- Optional: dark zoom buttons ---------- */
+  .leaflet-bar a {
+    background: #1e1e24;
+    color: #eee;
+    border-bottom: 1px solid #444;
+  }
+  .leaflet-bar a:hover { background: #2c2c35; }
+</style>
 </head>
 <body>
 <div id="map"></div>
