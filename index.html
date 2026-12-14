@@ -29,19 +29,34 @@
   border-radius: 4px;
 }
   
-  /* ---------- Dark category list with outline ---------- */
-  .leaflet-control-layers,
-  .leaflet-touch .leaflet-control-layers {
-    background: #1e1e24;
-    color: #eee;
-    border: 2px solid #ff6fa5;       /* the outline: change color/thickness here */
-    border-radius: 8px;
-    padding: 4px 6px;
-  }
-  .leaflet-control-layers-overlays img {
-    width: 20px; height: 20px; vertical-align: middle; margin-right: 4px;
-  }
-
+/* ---------- Grouped filter sidebar ---------- */
+.grouped-control {
+  background: #1e1e24;
+  color: #eee;
+  border: 2px solid #ff6fa5;
+  border-radius: 8px;
+  padding: 6px 8px;
+  max-height: 80vh;
+  overflow-y: auto;
+  font: 14px/1.4 sans-serif;
+  min-width: 190px;
+}
+.gc-section { margin-bottom: 6px; }
+.gc-header {
+  display: flex; align-items: center; gap: 6px;
+  font-weight: bold; padding: 4px 0;
+  border-bottom: 1px solid #444;
+  user-select: none;
+}
+.gc-arrow, .gc-title { cursor: pointer; }
+.gc-arrow { width: 12px; color: #aaa; }
+.gc-title { flex: 1; }
+.gc-list { padding: 4px 0 2px 18px; }
+.gc-row {
+  display: flex; align-items: center; gap: 6px;
+  padding: 2px 0; cursor: pointer; font-weight: normal;
+}
+.gc-row img { width: 20px; height: 20px; }
   /* ---------- Optional: dark zoom buttons ---------- */
   .leaflet-bar a {
     background: #1e1e24;
@@ -54,22 +69,41 @@
 <body>
 <div id="map"></div>
 <script>
+  
   // ---------- CATEGORIES ----------
   // One entry per type of pin. The key (bat, coffee...) is what you use in "category" below.
   // label = name shown in the filter list, icon = file in your images folder.
 const categories = {
-  bat: {
-    label: "Bat Spawns",
-    icon: "Bat_icon.png",
-    size: [40, 40],
-    color: "#f24582"
-  },
-  coffee: {
-    label: "Coffee Spawns",
-    icon: "Coffee_icon.png",
-    size: [40, 40],
-    color: "#f1c94f"
-  }
+  // ----- Humans -----
+  bat:          { group: "human", label: "Bat Spawns",           icon: "Bat_icon.png",          size: [40, 40], color: "#f24582" },
+  bottle:       { group: "human", label: "Bottle Spawns",        icon: "Bottle_icon.png",       size: [40, 40], color: "#f24582" },
+  crowbar:      { group: "human", label: "Crowbar Spawns",       icon: "Crowbar_icon.png",      size: [40, 40], color: "#f24582" },
+  katana:       { group: "human", label: "Katana Spawns",        icon: "Katana_icon.png",       size: [40, 40], color: "#f24582" },
+  sledgehammer: { group: "human", label: "Sledge Hammer Spawns", icon: "Sledge_icon.png",       size: [40, 40], color: "#f24582" },
+  nunchucks:    { group: "human", label: "Nunchuck Spawns",      icon: "nunchucks_icon.png",    size: [40, 40], color: "#f24582" },
+  knife:        { group: "human", label: "Knife Spawns",         icon: "Knife_icon.png",        size: [40, 40], color: "#f24582" },
+  longpipe:     { group: "human", label: "Long Pipe Spawns",     icon: "Longpipe_icon.png",     size: [40, 40], color: "#f24582" },
+  machete:      { group: "human", label: "Machete Spawns",       icon: "machete_icon.png",      size: [40, 40], color: "#f24582" },
+  medkit:       { group: "human", label: "Medkit Spawns",        icon: "Medkit_icon.png",       size: [40, 40], color: "#f24582" },
+
+  // ----- Raytraxians -----
+  bucket:       { group: "ray",   label: "Bucket Spawns",        icon: "Bucket_icon.png",       size: [40, 40], color: "#10c7f9" },
+  crystals:     { group: "ray",   label: "Crystal Clusters",     icon: "Crystals_icon.png",     size: [40, 40], color: "#10c7f9" },
+  ores:         { group: "ray",   label: "Ore Clusters",         icon: "Koseki_icon.png",       size: [40, 40], color: "#10c7f9" },
+  toxicbarrels: { group: "ray",   label: "Toxic Barrels",        icon: "toxicbarrels_icon.png", size: [40, 40], color: "#10c7f9" },
+
+  // ----- Both -----
+  coffee:         { group: "both", label: "Coffee Spawns",       icon: "Coffee_icon.png",       size: [40, 40], color: "#f1c94f" },
+  flashlight:     { group: "both", label: "Flashlight Spawns",   icon: "Flashlight_icon.png",   size: [40, 40], color: "#f1c94f" },
+  vendingmachine: { group: "both", label: "Vending Machines",    icon: "vending_icon.png",      size: [40, 40], color: "#f1c94f" },
+  hazmat:         { group: "both", label: "Hazmat Suits",        icon: "Hazmat_icon.png",       size: [40, 40], color: "#f1c94f" }
+};
+
+// Section names shown in the sidebar (the keys must match the "group" values above)
+const groupInfo = {
+  human: { label: "Humans" },
+  ray:   { label: "Raytraxians" },
+  both:  { label: "Both" }
 };
 
   // ---------- PINS ----------
@@ -148,9 +182,82 @@ L.marker(loc.pos, { icon: icons[loc.category] })
   .addTo(groups[loc.category]);
     });
 
- // The filter panel
-    L.control.layers(null, overlays, { collapsed: false, position: 'topright' }).addTo(map);
+// ---------- GROUPED FILTER SIDEBAR ----------
+const GroupedControl = L.Control.extend({
+  options: { position: 'topright' },
+  onAdd: function () {
+    const box = L.DomUtil.create('div', 'grouped-control');
+    L.DomEvent.disableClickPropagation(box);
+    L.DomEvent.disableScrollPropagation(box);
 
+    for (const gKey in groupInfo) {
+      const members = Object.keys(categories).filter(k => categories[k].group === gKey);
+      if (!members.length) continue;
+
+      const section = L.DomUtil.create('div', 'gc-section', box);
+
+      // Header: arrow + master checkbox + title
+      const header = L.DomUtil.create('div', 'gc-header', section);
+      const arrow = L.DomUtil.create('span', 'gc-arrow', header);
+      arrow.textContent = '▾';
+      const master = L.DomUtil.create('input', '', header);
+      master.type = 'checkbox';
+      master.checked = true;
+      const title = L.DomUtil.create('span', 'gc-title', header);
+      title.textContent = groupInfo[gKey].label;
+
+      // List of categories in this section
+      const list = L.DomUtil.create('div', 'gc-list', section);
+      const boxes = {};
+
+      const syncMaster = () => {
+        const n = members.filter(k => boxes[k].checked).length;
+        master.checked = (n === members.length);
+        master.indeterminate = (n > 0 && n < members.length);
+      };
+
+      members.forEach(k => {
+        const c = categories[k];
+        const row = L.DomUtil.create('label', 'gc-row', list);
+        const cb = L.DomUtil.create('input', '', row);
+        cb.type = 'checkbox';
+        cb.checked = true;
+        const im = L.DomUtil.create('img', '', row);
+        im.src = c.icon;
+        im.alt = '';
+        const t = L.DomUtil.create('span', '', row);
+        t.textContent = c.label;
+        boxes[k] = cb;
+
+        cb.addEventListener('change', () => {
+          if (cb.checked) map.addLayer(groups[k]); else map.removeLayer(groups[k]);
+          syncMaster();
+        });
+      });
+
+      // Master checkbox toggles everything in the section
+      master.addEventListener('change', () => {
+        members.forEach(k => {
+          boxes[k].checked = master.checked;
+          if (master.checked) map.addLayer(groups[k]); else map.removeLayer(groups[k]);
+        });
+        master.indeterminate = false;
+      });
+
+      // Click the arrow or title to collapse/expand the section
+      const toggleCollapse = () => {
+        const hidden = list.style.display === 'none';
+        list.style.display = hidden ? '' : 'none';
+        arrow.textContent = hidden ? '▾' : '▸';
+      };
+      arrow.addEventListener('click', toggleCollapse);
+      title.addEventListener('click', toggleCollapse);
+    }
+    return box;
+  }
+});
+new GroupedControl().addTo(map);
+    
     // Click anywhere to see its coordinates (handy for placing pins)
     map.on('click', e => {
       const y = Math.round(e.latlng.lat), x = Math.round(e.latlng.lng);
