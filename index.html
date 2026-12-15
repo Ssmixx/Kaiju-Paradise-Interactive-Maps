@@ -346,7 +346,7 @@ const groupInfo = {
     });
 
     const bounds = [[0, 0], [h, w]];
-    L.imageOverlay('map34.png', bounds).addTo(map);
+    L.imageOverlay('3.3.7_map.png', bounds).addTo(map);
     map.fitBounds(bounds);
     map.setMaxBounds([[-h * 0.25, -w * 0.25], [h * 1.25, w * 1.25]]);
 
@@ -480,7 +480,7 @@ new GroupedControl().addTo(map);
       L.popup().setLatLng(e.latlng).setContent(`[${y}, ${x}]`).openOn(map);
     });
   };
-  bgImage.src = 'map34.png';
+  bgImage.src = '3.3.7_map.png';
 </script>
 </body>
 </html>
