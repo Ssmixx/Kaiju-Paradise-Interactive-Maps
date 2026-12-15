@@ -104,7 +104,7 @@ const categories = {
  fruit: { group: "ray",   label: "Strange Fruits",        icon: "Fruit_icon.png", size: [40, 40], color: "#10c7f9" },
  labcoat: { group: "ray",   label: "Labcoat Racks",        icon: "Labcoat_icon.png", size: [40, 40], color: "#10c7f9" },
  lemon: { group: "ray",   label: "Lemon Spawns",        icon: "Lemon_icon.png", size: [40, 40], color: "#10c7f9" },
- melon: { group: "ray",   label: "Watermelon Spawns",        icon: "Melon_icon.png", size: [40, 40], color: "#10c7f9" },
+ melon: { group: "ray",   label: "Watermelon Spawns",        icon: "Watermelon_icon.png", size: [40, 40], color: "#10c7f9" },
  ores:         { group: "ray",   label: "Ore Clusters",         icon: "Koseki_icon.png",       size: [40, 40], color: "#10c7f9" },
  screen: { group: "ray",   label: "Screens",        icon: "Screen_icon.png", size: [40, 40], color: "#10c7f9" },
  sharks:       { group: "ray",   label: "Mini Sharks",         icon: "Shark_icon.png",       size: [40, 40], color: "#10c7f9" },
@@ -117,6 +117,8 @@ const categories = {
   coffee:         { group: "both", label: "Coffee Spawns",       icon: "Coffee_icon.png",       size: [40, 40], color: "#f1c94f" },
   hazmat:         { group: "both", label: "Hazmat Suits",        icon: "Hazmat_icon.png",       size: [40, 40], color: "#f1c94f" },
   kiosk:          { group: "both", label: "Kiosks",              icon: "Kiosk_icon.png",        size: [40, 40], color: "#f1c94f" },
+  sign:           { group: "both", label: "Signs",               icon: "Sign_icon.png",         size: [40, 40], color: "#f1c94f" },
+  stool:          { group: "both", label: "Stools",              icon: "Stool_icon.png",        size: [40, 40], color: "#f1c94f" },
   vendingmachine: { group: "both", label: "Vending Machines",    icon: "vending_icon.png",      size: [40, 40], color: "#f1c94f" },
 };
 
@@ -516,7 +518,249 @@ const groupInfo = {
       category: "kiosk",
       pos: [3277, 3019],
       text: "A <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Shop' target='_blank' rel='noopener'>Kiosk</a> sitting just in front of an entrance to the Overgrown Caves.",
-      img: "Kiosk_secondaryfloodedarea_2.png"
+      img: "Kiosk_secondaryfloodedarea_1.png"
+    },
+            
+    // WASTE DISPOSAL
+   {
+      name: "Waste Disposal — Bucket Spawn",
+      category: "bucket",
+      pos: [2811, 2513],
+      text: "A Bucket spawn sitting on the lowest shelf of a metal rack. Stepping onto one and failing to remove it from your head will mutate you into a <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Catte' target='_blank' rel='noopener'>Catte</a> (<a href='https://kaijuparadiseofficial.miraheze.org/wiki/Buck' target='_blank' rel='noopener'>Buck</a> during <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Events#tabber-Blackout' target='_blank' rel='noopener'>Blackouts</a>).",
+      img: "Bucket_spawn_wastedisposal_1.png"
+    },
+   {
+      name: "Waste Disposal — Kiosk",
+      category: "kiosk",
+      pos: [2868, 2480],
+      text: "A <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Shop' target='_blank' rel='noopener'>Kiosk</a> sitting just next to a staircase.",
+      img: "Kiosk_wastedisposal_1.png"
+    },
+    {
+      name: "Waste Disposal — Crystal Clusters",
+      category: "crystals",
+      pos: [2873, 2267],
+      text: "Toxic crystalline growths litter the floors of this area. Touching one for too long will mutate you into a <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Toxic_Rabbit' target='_blank' rel='noopener'>Toxic Rabbit</a> (<a href='https://kaijuparadiseofficial.miraheze.org/wiki/Nuclear_Rabbit' target='_blank' rel='noopener'>Nuclear Rabbit</a> during <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Events#tabber-Blackout' target='_blank' rel='noopener'>Blackouts</a>).",
+      img: "Barrels_Crystals_wastedisposal.png"
+    },
+    {
+      name: "Waste Disposal — Toxic Barrels",
+      category: "toxicbarrels",
+      pos: [2927, 2264],
+      text: "Many Toxic Barrels are scattered about this area. Hitting one and promptly standing in the spilt puddles will mutate you into a <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Toxic_Rabbit' target='_blank' rel='noopener'>Toxic Rabbit</a> (<a href='https://kaijuparadiseofficial.miraheze.org/wiki/Nuclear_Rabbit' target='_blank' rel='noopener'>Nuclear Rabbit</a> during <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Events#tabber-Blackout' target='_blank' rel='noopener'>Blackouts</a>).",
+      img: "Barrels_Crystals_wastedisposal.png"
+    },
+   {
+      name: "Waste Disposal — Fedora/Headphones Spawn",
+      category: "fedora",
+      pos: [2937, 2322],
+      text: "A Fedora sitting on top of a box. Stepping onto one and failing to remove it from your head will mutate you into a <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Fed' target='_blank' rel='noopener'>Fed</a> (<a href='https://kaijuparadiseofficial.miraheze.org/wiki/Buck' target='_blank' rel='noopener'>Jammer</a> during <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Events#tabber-Blackout' target='_blank' rel='noopener'>Blackouts</a>).",
+      img: "Fedora_spawn_wastedisposal_1.png"
+    },
+   {
+      name: "Waste Disposal — Bucket Spawn",
+      category: "bucket",
+      pos: [3110, 2100],
+      text: "A Bucket spawn just besides a couple of boxes. Stepping onto one and failing to remove it from your head will mutate you into a <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Catte' target='_blank' rel='noopener'>Catte</a> (<a href='https://kaijuparadiseofficial.miraheze.org/wiki/Buck' target='_blank' rel='noopener'>Buck</a> during <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Events#tabber-Blackout' target='_blank' rel='noopener'>Blackouts</a>).",
+      img: "Bucket_spawn_wastedisposal_2.png"
+    },
+   {
+      name: "Waste Disposal — Deposit Box",
+      category: "box",
+      pos: [3138, 1994],
+      text: "A box for depositing sodas and other unique items.",
+      img: "Depostbox_wastedisposal_2.png"
+    },
+   {
+      name: "Waste Disposal — Bandit's Shop",
+      category: "bandit",
+      pos: [3153, 1947],
+      text: "<a href='https://kaijuparadiseofficial.miraheze.org/wiki/Shop' target='_blank' rel='noopener'>Bandit's Shop</a>, set up in a small wall nook.",
+      img: "Bandit_wastedisposal_2.png"
+    },
+  {
+      name: "Waste Disposal — Axe Case",
+      category: "axe",
+      pos: [3033, 2093],
+      text: "An Axe case beside an automatic door.",
+      img: "Axe_spawn_wastedisposal_1.png"
+    },
+   {
+      name: "Waste Disposal — Screen",
+      category: "screen",
+      pos: [3098, 1962],
+      text: "A screen displaying the server's current player statistics. During <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Events#tabber-Blackout' target='_blank' rel='noopener'>Blackouts</a>, there is a chance for the screen to glow an ominous purple. Standing too long within this glow will mutate you into a <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Covrus' target='_blank' rel='noopener'>Covrus</a>.",
+      img: "Screen_wastedisposal_1.png"
+    },
+  {
+      name: "Waste Disposal — Kiosk",
+      category: "kiosk",
+      pos: [2949, 2087],
+      text: "A <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Shop' target='_blank' rel='noopener'>Kiosk</a>, sitting beside a large toxic crystal growth.",
+      img: "Kiosk_wastedisposal_2.png"
+    },
+   {
+      name: "Waste Disposal — Kiosk",
+      category: "kiosk",
+      pos: [2846, 2089],
+      text: "A <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Shop' target='_blank' rel='noopener'>Kiosk</a>, sitting beside a large toxic crystal growth.",
+      img: "Kiosk_wastedisposal_3.png"
+    },
+   {
+      name: "Waste Disposal — Long Pipe Spawn",
+      category: "longpipe",
+      pos: [3005, 1998],
+      text: "A Long Pipe spawn leaning up against a few boxes.",
+      img: "Longpipe_spawn_wastedisposal_1.png"
+    },
+   {
+      name: "Waste Disposal — Bat Spawn",
+      category: "bat",
+      pos: [2774, 2010],
+      text: "A Bat spawn leaning up against a corner.",
+      img: "Bat_spawn_wastedisposal_1.png"
+    },
+   {
+      name: "Waste Disposal — Sunglasses/Shudder Shades Spawn",
+      category: "sunglasses",
+      pos: [2817, 1992],
+      text: "A pair of sunglasses sitting on top of a box. Stepping onto one and failing to remove it from your head will mutate you into a <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Shade' target='_blank' rel='noopener'>Shade</a> (<a href='https://kaijuparadiseofficial.miraheze.org/wiki/Night_Shade' target='_blank' rel='noopener'>Night Shade</a> during <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Events#tabber-Blackout' target='_blank' rel='noopener'>Blackouts</a>).",
+      img: "Sunglasses_spawn_wastedisposal_1.png"
+    },
+   {
+      name: "Waste Disposal — Sign Spawn",
+      category: "sign",
+      pos: [2588, 1996],
+      text: "A Sign sitting atop a desk.",
+      img: "Sign_spawn_wastedisposal_1.png"
+    },
+   {
+      name: "Waste Disposal — Sunglasses/Shudder Shades Spawn",
+      category: "sunglasses",
+      pos: [2569, 1997],
+      text: "A pair of sunglasses sitting on top of a desk. Stepping onto one and failing to remove it from your head will mutate you into a <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Shade' target='_blank' rel='noopener'>Shade</a> (<a href='https://kaijuparadiseofficial.miraheze.org/wiki/Night_Shade' target='_blank' rel='noopener'>Night Shade</a> during <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Events#tabber-Blackout' target='_blank' rel='noopener'>Blackouts</a>).",
+      img: "Sunglasses_spawn_wastedisposal_2.png"
+    },
+   {
+      name: "Waste Disposal — Hazmat Suit Spawn",
+      category: "hazmat",
+      pos: [2535, 1963],
+      text: "A Hazmat Suit, sitting on a cardboard box.",
+      img: "Hazmat_spawn_wastedisposal_2.png"
+    },
+   {
+      name: "Waste Disposal — Stool Spawn",
+      category: "stool",
+      pos: [2695, 1879],
+      text: "A Stool beside a box.",
+      img: "Stool_spawn_wastedisposal_1.png"
+    },
+  {
+      name: "Waste Disposal — Axe Case",
+      category: "axe",
+      pos: [2638, 1868],
+      text: "An Axe case near a few chairs.",
+      img: "Axe_spawn_wastedisposal_2.png"
+    },
+            
+    // REACTOR
+   {
+      name: "Reactor — Medkit Spawn",
+      category: "medkit",
+      pos: [3221, 2242],
+      text: "A Medkit spawn sitting adjacent to a computer.",
+      img: "Medkit_spawn_reactor_1.png"
+    },
+   {
+      name: "Reactor — Coffee Spawn",
+      category: "coffee",
+      pos: [3191, 2305],
+      text: "A Coffee spawn sitting near the edge of a long desk.",
+      img: "Coffee_spawn_reactor_1.png"
+    },
+   {
+      name: "Reactor — Fedora/Headphones Spawn",
+      category: "fedora",
+      pos: [3200, 2305],
+      text: "A Fedora sitting nearby a coffee spawn. Stepping onto one and failing to remove it from your head will mutate you into a <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Fed' target='_blank' rel='noopener'>Fed</a> (<a href='https://kaijuparadiseofficial.miraheze.org/wiki/Buck' target='_blank' rel='noopener'>Jammer</a> during <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Events#tabber-Blackout' target='_blank' rel='noopener'>Blackouts</a>).",
+      img: "Fedora_spawn_reactor_1.png"
+    },
+   {
+      name: "Reactor — Sign Spawn",
+      category: "sign",
+      pos: [3220, 2304],
+      text: "A Sign sitting just behind a computer.",
+      img: "Sign_spawn_reactor_1.png"
+    },
+   {
+      name: "Reactor — Coffee Spawn",
+      category: "coffee",
+      pos: [3219, 2103],
+      text: "A Coffee spawn sitting near a computer.",
+      img: "Coffee_spawn_reactor_2.png"
+    },
+   {
+      name: "Reactor — Lab Coat Rack",
+      category: "labcoat",
+      pos: [3140, 2071],
+      text: "A Lab Coat rack beside a metal shelving unit. During <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Events#tabber-Blackout' target='_blank' rel='noopener'>Blackouts</a>, there is a chance that you can equip a strange, glowing lab coat. Keeping that lab coat equipped for too long will mutate you into a <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Sinox' target='_blank' rel='noopener'>Sinox</a>.",
+      img: "Labcoat_spawn_reactor_1.png"
+    },
+   {
+      name: "Reactor — Knife Spawn",
+      category: "knife",
+      pos: [3150, 2057],
+      text: "A Knife spawn on the second-highest shelf of a metal rack.",
+      img: "Knife_spawn_reactor_1.png"
+    },
+   {
+      name: "Reactor — Hazmat Suit Spawn",
+      category: "hazmat",
+      pos: [3217, 1980],
+      text: "A Hazmat Suit spawn on the second-lowest shelf of a metal rack.",
+      img: "Hazmat_spawn_reactor_1.png"
+    },
+   {
+      name: "Reactor — Sunglasses/Shudder Shades Spawn",
+      category: "sunglasses",
+      pos: [2569, 1997],
+      text: "A pair of sunglasses sitting on top of a box. Stepping onto one and failing to remove it from your head will mutate you into a <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Shade' target='_blank' rel='noopener'>Shade</a> (<a href='https://kaijuparadiseofficial.miraheze.org/wiki/Night_Shade' target='_blank' rel='noopener'>Night Shade</a> during <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Events#tabber-Blackout' target='_blank' rel='noopener'>Blackouts</a>).",
+      img: "Sunglasses_spawn_reactor_1.png"
+    },
+   {
+      name: "Reactor — Crowbar Spawn",
+      category: "crowbar",
+      pos: [3420, 1977],
+      text: "A Crowbar spawn on the second-highest shelf of a metal rack.",
+      img: "Crowbar_spawn_reactor_1.png"
+    },
+   {
+      name: "Reactor — Machete Spawn",
+      category: "machete",
+      pos: [3841, 2242],
+      text: "a Machete spawn on the lowest shelf of a metal rack. Stepping onto one and failing to remove it from your head will mutate you into a <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Catte' target='_blank' rel='noopener'>Catte</a> (<a href='https://kaijuparadiseofficial.miraheze.org/wiki/Buck' target='_blank' rel='noopener'>Buck</a> during <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Events#tabber-Blackout' target='_blank' rel='noopener'>Blackouts</a>).",
+      img: "Machete_spawn_reactor_1.png"
+    },
+   {
+      name: "Reactor — Taser Spawn",
+      category: "taser",
+      pos: [3893, 2152],
+      text: "A Taser spawn on the second-lowest shelf of a metal rack. Holding one out when coming into contact with a water source will cause you to mutate into a <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Ghost_Fox' target='_blank' rel='noopener'>Ghost Fox</a>.",
+      img: "Taser_spawn_reactor_1.png"
+    },
+   {
+      name: "Reactor — Bucket Spawn",
+      category: "bucket",
+      pos: [3959, 2184],
+      text: "A Bucket spawn sitting on the lowest shelf of a metal rack.",
+      img: "Bucket_spawn_reactor_1.png"
+    },
+   {
+      name: "Reactor — Axe Case",
+      category: "axe",
+      pos: [3918, 2281],
+      text: "An Axe case next to an automatic door that leads to the Overgrown Caves.",
+      img: "Axe_spawn_reactor_1.png"
     },
   ];
 
