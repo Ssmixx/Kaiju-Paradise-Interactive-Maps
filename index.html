@@ -153,6 +153,7 @@ const categories = {
  sign:           { group: "both", label: "Signs",               icon: "Sign_icon.png",         size: [40, 40], color: "#f1c94f" },
  spawn:          { group: "both", label: "Spawn Points",        icon: "Spawn_icon.png",        size: [40, 40], color: "#f1c94f" },
  stool:          { group: "both", label: "Stools",              icon: "Stool_icon.png",        size: [40, 40], color: "#f1c94f" },
+ torch:          { group: "both", label: "Torches",             icon: "Torch_icon.png",        size: [40, 40], color: "#f1c94f" },
  vendingmachine: { group: "both", label: "Vending Machines",    icon: "vending_icon.png",      size: [40, 40], color: "#f1c94f" },
 };
 
@@ -198,7 +199,7 @@ const groupInfo = {
       img: "New_BrokenMachete_Location.png"
     },
     {
-      name: "Overgrown Caves Hallway — Machete Shard",
+      name: "Overgrown Cave Hallway — Machete Shard",
       category: "fragment",
       pos: [2899, 3559],
       text: "The <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Shop#tabber-Machete_Shard' target='_blank' rel='noopener'>Machete Shard</a> on top of a rolling cart.",
@@ -260,7 +261,7 @@ const groupInfo = {
       name: "Crystal Clusters",
       category: "crystals",
       pos: [2970, 894],
-      text: "Crystal clusters line the walls and ceilings of the Crystal Caves. Touching one for too long will mutate you into a <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Kaiju' target='_blank' rel='noopener'>Kaiju</a> under normal circumstances, <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Manic' target='_blank' rel='noopener'>Manic</a> during a <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Events#tabber-Power_Outage' target='_blank' rel='noopener'>Power Outage</a>, or a <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Hebi' target='_blank' rel='noopener'>Hebi</a> during a <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Events#tabber-Blackout' target='_blank' rel='noopener'>Blackout</a>.",
+      text: "Crystal Clusters line the walls and ceilings of the Crystal Caves. Touching one for too long will mutate you into a <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Kaiju' target='_blank' rel='noopener'>Kaiju</a> under normal circumstances, <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Manic' target='_blank' rel='noopener'>Manic</a> during a <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Events#tabber-Power_Outage' target='_blank' rel='noopener'>Power Outage</a>, or a <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Hebi' target='_blank' rel='noopener'>Hebi</a> during a <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Events#tabber-Blackout' target='_blank' rel='noopener'>Blackout</a>.",
       img: ""
     },
       {
@@ -334,7 +335,7 @@ const groupInfo = {
       img: "Flashlight_spawn_primarycaves_2.png"
     },
     {
-      name: "Primary Caves — Sunglasses/Shudder Shades",
+      name: "Primary Caves — Sunglasses/Shutter Shades",
       category: "sunglasses",
       pos: [2238, 1842],
       text: "A pair of Sunglasses sitting on a shelf (Shutter Shades during <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Events#tabber-Blackout' target='_blank' rel='noopener'>Blackouts</a>). Stepping onto one and failing to remove it from your head will mutate you into a <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Shade' target='_blank' rel='noopener'>Shade</a> (<a href='https://kaijuparadiseofficial.miraheze.org/wiki/Night_Shade' target='_blank' rel='noopener'>Night Shade</a> during Blackouts).",
@@ -479,7 +480,7 @@ const groupInfo = {
       img: "Nunchuck_spawn_primaryfloodedarea_1.png"
     },
     {
-      name: "Primary Flooded Area — Sunglasses/Shudder Shades",
+      name: "Primary Flooded Area — Sunglasses/Shutter Shades",
       category: "sunglasses",
       pos: [2540, 2804],
       text: "A pair of Sunglasses sitting on a shelf (Shutter Shades during a <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Events#tabber-Blackout' target='_blank' rel='noopener'>Blackouts</a>). Stepping onto one and failing to remove it from your head will mutate you into a <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Shade' target='_blank' rel='noopener'>Shade</a> (<a href='https://kaijuparadiseofficial.miraheze.org/wiki/Night_Shade' target='_blank' rel='noopener'>Night Shade</a> during Blackouts).",
@@ -707,7 +708,7 @@ const groupInfo = {
       img: "Bat_spawn_wastedisposal_1.png"
     },
    {
-      name: "Waste Disposal — Sunglasses/Shudder Shades",
+      name: "Waste Disposal — Sunglasses/Shutter Shades",
       category: "sunglasses",
       pos: [2817, 1992],
       text: "A pair of Sunglasses sitting on top of a box (Shutter Shades during <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Events#tabber-Blackout' target='_blank' rel='noopener'>Blackouts</a>). Stepping onto one and failing to remove it from your head will mutate you into a <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Shade' target='_blank' rel='noopener'>Shade</a> (<a href='https://kaijuparadiseofficial.miraheze.org/wiki/Night_Shade' target='_blank' rel='noopener'>Night Shade</a> during Blackouts).",
@@ -721,7 +722,7 @@ const groupInfo = {
       img: "Sign_spawn_wastedisposal_1.png"
     },
    {
-      name: "Waste Disposal — Sunglasses/Shudder Shades",
+      name: "Waste Disposal — Sunglasses/Shutter Shades",
       category: "sunglasses",
       pos: [2569, 1997],
       text: "A pair of Sunglasses sitting on top of a desk (Shutter Shades during <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Events#tabber-Blackout' target='_blank' rel='noopener'>Blackouts</a>). Stepping onto one and failing to remove it from your head will mutate you into a <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Shade' target='_blank' rel='noopener'>Shade</a> (<a href='https://kaijuparadiseofficial.miraheze.org/wiki/Night_Shade' target='_blank' rel='noopener'>Night Shade</a> during Blackouts).",
@@ -807,7 +808,7 @@ const groupInfo = {
       img: "Hazmat_spawn_reactor_2.png"
     },
    {
-      name: "Reactor — Sunglasses/Shudder Shades",
+      name: "Reactor — Sunglasses/Shutter Shades",
       category: "sunglasses",
       pos: [3265, 2121],
       text: "A pair of Sunglasses sitting on top of a box (Shutter Shades during <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Events#tabber-Blackout' target='_blank' rel='noopener'>Blackouts</a>). Stepping onto one and failing to remove it from your head will mutate you into a <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Shade' target='_blank' rel='noopener'>Shade</a> (<a href='https://kaijuparadiseofficial.miraheze.org/wiki/Night_Shade' target='_blank' rel='noopener'>Night Shade</a> during Blackouts).",
@@ -950,7 +951,7 @@ const groupInfo = {
       img: "Labcoat_spawn_cafeteria_1.png"
     },
     {
-      name: "Main Dining Hall — Sunglasses/Shudder Shades",
+      name: "Main Dining Hall — Sunglasses/Shutter Shades",
       category: "sunglasses",
       pos: [1979, 2118],
       text: "A pair of Sunglasses sitting on top of a palette (Shutter Shades during <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Events#tabber-Blackout' target='_blank' rel='noopener'>Blackouts</a>). Stepping onto one and failing to remove it from your head will mutate you into a <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Shade' target='_blank' rel='noopener'>Shade</a> (<a href='https://kaijuparadiseofficial.miraheze.org/wiki/Night_Shade' target='_blank' rel='noopener'>Night Shade</a> during Blackouts).",
@@ -1173,7 +1174,7 @@ const groupInfo = {
       img: "Machete_spawn_bridge_2.png"
     },
     {
-      name: "Bridge —  Crystal Clusters",
+      name: "Bridge — Crystal Clusters",
       category: "crystals",
       pos: [1170, 1340],
       text: "A few Crystal clusters line the walls and ceilings in this area. Touching one for too long will mutate you into a <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Kaiju' target='_blank' rel='noopener'>Kaiju</a> under normal circumstances, <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Manic' target='_blank' rel='noopener'>Manic</a> during a <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Events#tabber-Power_Outage' target='_blank' rel='noopener'>Power Outage</a>, or a <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Hebi' target='_blank' rel='noopener'>Hebi</a> during a <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Events#tabber-Blackout' target='_blank' rel='noopener'>Blackout</a>.",
@@ -1312,133 +1313,522 @@ const groupInfo = {
     },
     {
 
-    // CAVE GARDEN
-      name: "Cave Garden Hallway — Kiosk",
+    // OVERGROWN CAVE HALLWAY
+      name: "Overgrown Cave Hallway — Kiosk",
       category: "kiosk",
       pos: [2714, 3245],
       text: "A <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Shop' target='_blank' rel='noopener'>Kiosk</a> in front of a window.",
       img: "Kiosk_cavegardenhallway_1.png"
     },
     {      
-      name: "Cave Garden Hallway — Bat",
+      name: "Overgrown Cave Hallway — Bat",
       category: "bat",
       pos: [2768, 3230],
       text: "A <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Bat' target='_blank' rel='noopener'>Bat</a> near a Kiosk.",
       img: "Bat_spawn_cavegardenhallway_1.png"
     },
     {
-      name: "Cave Garden Hallway — Vending Machine",
+      name: "Overgrown Cave Hallway — Vending Machine",
       category: "vendingmachine",
       pos: [2842, 3289],
       text: "A <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Vending_Machine' target='_blank' rel='noopener'>Vending Machine</a> near a fencing door.",
       img: "Vendingmachine_spawn_cavegardenhallway_1.png"
     },
     {
-      name: "Cave Garden Hallway — Fencing Door",
+      name: "Overgrown Cave Hallway — Fencing Door",
       category: "fencing",
       pos: [2900, 3246],
       text: "A Fencing Door near a vending machine. Knocking on one as a human will cause you to be kidnapped and mutated into a <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Thiefling' target='_blank' rel='noopener'>Thiefling</a>.",
       img: "Fencingdoor_cavegardenhallway_1.png"
     },
     {
-      name: "Cave Garden Hallway — Screen",
+      name: "Overgrown Cave Hallway — Screen",
       category: "screen",
       pos: [2713, 3051],
       text: "A screen displaying the server's current player statistics. During <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Events#tabber-Blackout' target='_blank' rel='noopener'>Blackouts</a>, there is a chance for the screen to glow an ominous purple. Standing too long within this glow will mutate you into a <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Covrus' target='_blank' rel='noopener'>Covrus</a>.",
       img: "Screen_cavegardenhallway_1.png"
     },
     {
-      name: "Cave Garden Hallway — Sledgehammer",
+      name: "Overgrown Cave Hallway — Sledgehammer",
       category: "sledgehammer",
       pos: [2558, 3398],
-      text: "A <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Sledgehammer' target='_blank' rel='noopener'>Sledgehammer</a> near a pile of rubble.",
+      text: "A <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Sledge_Hammer' target='_blank' rel='noopener'>Sledgehammer</a> near a pile of rubble.",
       img: "Sledgehammer_spawn_cavegardenhallway_1.png"
     },
     {
-      name: "Cave Garden Hallway — Strange Flower",
+      name: "Lower Overgrown Cave Hallway — Strange Flower",
       category: "flower",
       pos: [2531, 3400],
       text: "A Strange Flower grows here. Touching one for too long will mutate you into a <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Azarue' target='_blank' rel='noopener'>Azarue</a>.",
       img: "Flower_spawn_cavegardenhallway_1.png"
     },
     {
-      name: "Cave Garden Hallway — Strange Flower",
+      name: "Lower Overgrown Cave Hallway — Strange Flower",
       category: "flower",
       pos: [2737, 3460],
       text: "Strange Flowers grow here. Touching one for too long will mutate you into a <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Azarue' target='_blank' rel='noopener'>Azarue</a>.",
       img: "Flower_spawn_cavegardenhallway_2.png"
     },
     {
-      name: "Cave Garden Hallway — Katana",
+      name: "Lower Overgrown Cave Hallway — Screen",
+      category: "screen",
+      pos: [2715, 3398],
+      text: "A screen displaying the server's current player statistics. During <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Events#tabber-Blackout' target='_blank' rel='noopener'>Blackouts</a>, there is a chance for the screen to glow an ominous purple. Standing too long within this glow will mutate you into a <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Covrus' target='_blank' rel='noopener'>Covrus</a>.",
+      img: "Screen_cavegardenhallway_2.png"
+    },
+    {
+      name: "Lower Overgrown Cave Hallway — Katana",
       category: "katana",
       pos: [2682, 3445],
       text: "A <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Katana' target='_blank' rel='noopener'>Katana</a> lying against a bush.",
       img: "Katana_spawn_cavegardenhallway_1.png"
     },
     {
-      name: "Cave Garden Hallway — Stool",
+      name: "Lower Overgrown Cave Hallway — Stool",
       category: "stool",
       pos: [2755, 3401],
       text: "A <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Stool' target='_blank' rel='noopener'>Stool</a> beside a few rolling carts.",
       img: "Stool_spawn_cavegardenhallway_1.png"
     },
     {
-      name: "Cave Garden Hallway — Knife",
+      name: "Lower Overgrown Cave Hallway — Knife",
       category: "knife",
       pos: [2779, 3400],
       text: "A <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Knife' target='_blank' rel='noopener'>Knife</a> sitting on top of a rolling cart.",
       img: "Knife_spawn_cavegardenhallway_1.png"
     },
     {
-      name: "Cave Garden Hallway — Lab Coat Rack",
+      name: "Lower Overgrown Cave Hallway — Lab Coat Rack",
       category: "labcoat",
       pos: [2780, 3316],
       text: "A Lab Coat rack near an open server. During <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Events#tabber-Blackout' target='_blank' rel='noopener'>Blackouts</a>, there is a chance that you can equip a <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Transmogrifying_Items#tabber-Strange_Labcoat' target='_blank' rel='noopener'>Strange Labcoat</a>. Keeping that lab coat equipped for too long will mutate you into a <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Sinox' target='_blank' rel='noopener'>Sinox</a>.",
       img: "Labcoat_spawn_cavegardenhallway_1.png"
     },
     {
-      name: "Cave Garden Hallway — Sign",
+      name: "Lower Overgrown Cave Hallway — Sign",
       category: "sign",
       pos: [2919, 3391],
       text: "A <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Items#tabber-Sign' target='_blank' rel='noopener'>Sign</a> sitting on top of a desk.",
       img: "Sign_spawn_cavegardenhallway_1.png"
     },
     {
-      name: "Upper Cave Garden Hallway — Lab Coat Rack",
+      name: "Upper Overgrown Cave Hallway — Lab Coat Rack",
       category: "labcoat",
       pos: [2665, 3405],
       text: "A Lab Coat rack next to an orange traffic cone. During <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Events#tabber-Blackout' target='_blank' rel='noopener'>Blackouts</a>, there is a chance that you can equip a <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Transmogrifying_Items#tabber-Strange_Labcoat' target='_blank' rel='noopener'>Strange Labcoat</a>. Keeping that lab coat equipped for too long will mutate you into a <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Sinox' target='_blank' rel='noopener'>Sinox</a>.",
       img: "Labcoat_spawn_cavegardenhallway_2.png"
     },
     {
-      name: "Upper Cave Garden Hallway — Bucket",
+      name: "Upper Overgrown Cave Hallway — Bucket",
       category: "bucket",
       pos: [2631, 3364],
       text: "A Bucket sitting on top of a crate. Stepping onto one and failing to remove it from your head will mutate you into a <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Catte' target='_blank' rel='noopener'>Catte</a> (<a href='https://kaijuparadiseofficial.miraheze.org/wiki/Buck' target='_blank' rel='noopener'>Buck</a> during <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Events#tabber-Blackout' target='_blank' rel='noopener'>Blackouts</a>).",
       img: "Bucket_spawn_cavegardenhallway_1.png"
     },
     {
-      name: "Upper Cave Garden Hallway — Coffee",
+      name: "Upper Overgrown Cave Hallway — Coffee",
       category: "coffee",
       pos: [2637, 3321],
       text: "A <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Items#tabber-Coffee' target='_blank' rel='noopener'>Coffee</a> on the second-lowest shelf of a metal rack.",
       img: "Coffee_spawn_cavegardenhallway_1.png"
     },
     {
-      name: "Upper Cave Garden Hallway — Bat",
+      name: "Upper Overgrown Cave Hallway — Bat",
       category: "bat",
       pos: [2881, 3534],
       text: "A <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Bat' target='_blank' rel='noopener'>Bat</a> leaning against a locker.",
       img: "Bat_spawn_cavegardenhallway_2.png"
     },
     {
-      name: "Upper Cave Garden Hallway — Strange Flower",
+      name: "Upper Overgrown Cave Hallway — Strange Flower",
       category: "flower",
       pos: [2744, 3355],
       text: "Strange Flowers grow here. Touching one for too long will mutate you into a <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Azarue' target='_blank' rel='noopener'>Azarue</a>.",
       img: "Flower_spawn_cavegardenhallway_3.png"
     },
+    {
+      
+    // CAVE GARDEN
+      name: "Overgrown Cave — Bat",
+      category: "bat",
+      pos: [2977, 3597],
+      text: "A <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Bat' target='_blank' rel='noopener'>Bat</a> leaning against a wall.",
+      img: "Bat_spawn_cavegarden_1.png"
+    },
+    {
+      name: "Overgrown Cave — Torch",
+      category: "torch",
+      pos: [2993, 3691],
+      text: "A <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Items#tabber-Torch' target='_blank' rel='noopener'>Torch</a> lying on a box.",
+      img: "Torch_spawn_cavegarden_1.png"
+    },
+    {
+      name: "Overgrown Cave — Axe Case",
+      category: "axe",
+      pos: [2973, 3424],
+      text: "An <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Axe' target='_blank' rel='noopener'>Axe</a> case near an entrance to the Overgrown Caves.",
+      img: "Axe_spawn_cavegarden_1.png"
+    },
+    {
+      name: "Overgrown Cave — Machete",
+      category: "machete",
+      pos: [3012, 3442],
+      text: "A <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Machete' target='_blank' rel='noopener'>Machete</a> lying on a cardboard box.",
+      img: "Machete_spawn_cavegarden_1.png"
+    },
+    {
+      name: "Overgrown Cave — Strange Flowers",
+      category: "flower",
+      pos: [3282, 3395],
+      text: "Strange Flowers grow throughout the Overgrown Caves. Touching one for too long will mutate you into a <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Azarue' target='_blank' rel='noopener'>Azarue</a>.",
+      img: "Strangeflowers_cavegarden_1.png"
+    },
+    {
+      name: "Overgrown Cave — Trees",
+      category: "fruit",
+      pos: [3285, 3793],
+      text: "Trees sprout among the dangerous flora. Hitting one may cause a Strange Fruit to fall; eating one will mutate you into a <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Figs' target='_blank' rel='noopener'>Figs</a>.",
+      img: "Trees_cavegarden_1.png"
+    },
+    {
+      name: "Overgrown Cave — Torch",
+      category: "torch",
+      pos: [3522, 3882],
+      text: "A <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Items#tabber-Torch' target='_blank' rel='noopener'>Torch</a> lying nearby a tree.",
+      img: "Torch_spawn_cavegarden_2.png"
+    },
+    {
+      name: "Overgrown Cave — Crowbar",
+      category: "crowbar",
+      pos: [3362, 3204],
+      text: "A <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Crowbar' target='_blank' rel='noopener'>Crowbar</a> lying on top of a box.",
+      img: "Crowbar_spawn_cavegarden_1.png"
+    },
+    {
+      name: "Overgrown Cave — Tree",
+      category: "fruit",
+      pos: [3945, 3371],
+      text: "A giant, ominous tree sits here. Hitting it may cause a Strange Fruit to fall; eating one will mutate you into a <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Figs' target='_blank' rel='noopener'>Figs</a>.",
+      img: "Trees_cavegarden_2.png"
+    },
+    {
+      name: "Overgrown Cave — Strange Flowers",
+      category: "flower",
+      pos: [4072, 2712],
+      text: "Strange Flowers grow throughout the Overgrown Caves. Touching one for too long will mutate you into a <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Azarue' target='_blank' rel='noopener'>Azarue</a>.",
+      img: "Strangeflowers_cavegarden_1.png"
+    },
+    {
+      name: "Overgrown Cave — Medkit",
+      category: "medkit",
+      pos: [4269, 3071],
+      text: "A <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Medkit' target='_blank' rel='noopener'>Medkit</a> sitting inside of a tent beside a Hazmat Suit.",
+      img: "Medkit_spawn_cavegarden_1.png"
+    },
+    {
+      name: "Overgrown Cave — Hazmat Suit",
+      category: "hazmat",
+      pos: [4261, 3081],
+      text: "A <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Hazmat_Suit' target='_blank' rel='noopener'>Hazmat Suit</a> sitting inside of a tent.",
+      img: "Hazmat_spawn_cavegarden_1.png"
+    },
+    {
+      name: "Overgrown Cave — Bat",
+      category: "bat",
+      pos: [4245, 3031],
+      text: "A <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Bat' target='_blank' rel='noopener'>Bat</a> atop a makeshift watchtower.",
+      img: "Bat_spawn_cavegarden_2.png"
+    },
+    {
+      name: "Overgrown Cave — Katana",
+      category: "katana",
+      pos: [4283, 2686],
+      text: "A <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Katana' target='_blank' rel='noopener'>Katana</a> wedged into a rock.",
+      img: "Katana_spawn_cavegarden_1.png"
+    },
+    {
+      name: "Overgrown Cave — Trees",
+      category: "fruit",
+      pos: [4040, 2481],
+      text: "Trees sprout among the dangerous flora. Hitting one may cause a Strange Fruit to fall; eating one will mutate you into a <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Figs' target='_blank' rel='noopener'>Figs</a>.",
+      img: "Trees_cavegarden_3.png"
+    },
+    {
+      name: "Overgrown Cave — Bricks",
+      category: "brick",
+      pos: [3824, 2593],
+      text: "A pile of <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Bricks' target='_blank' rel='noopener'>Bricks</a> near a makeshift wooden walkway.",
+      img: "Bricks_spawn_cavegarden_1.png"
+    },
+    {
+      name: "Overgrown Cave — Bucket",
+      category: "bucket",
+      pos: [3867, 2721],
+      text: "A Bucket sitting on top of a long pipe. Stepping onto one and failing to remove it from your head will mutate you into a <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Catte' target='_blank' rel='noopener'>Catte</a> (<a href='https://kaijuparadiseofficial.miraheze.org/wiki/Buck' target='_blank' rel='noopener'>Buck</a> during <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Events#tabber-Blackout' target='_blank' rel='noopener'>Blackouts</a>).",
+      img: "Bucket_spawn_cavegarden_1.png"
+    },
+    {
+      name: "Overgrown Cave — Machete",
+      category: "machete",
+      pos: [3777, 2719],
+      text: "A <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Machete' target='_blank' rel='noopener'>Machete</a> lying on a mattress.",
+      img: "Machete_spawn_cavegarden_2.png"
+    },
+    {
+      name: "Overgrown Cave — Watermelon Slice",
+      category: "melon",
+      pos: [3785, 2751],
+      text: "A <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Transmogrifying_Items#tabber-Watermelon' target='_blank' rel='noopener'>Watermelon Slice</a> sitting in a bucket.",
+      img: "Watermelon_spawn_cavegarden_1.png"
+    },
+    {
+      
+// SOUTH-EAST WING
+    // MAIN SECURITY ROOM
 
+      name: "Main Security Room — Lab Coat Rack",
+      category: "labcoat",
+      pos: [1862, 3489],
+      text: "A Lab Coat rack beside an entrance to the Security Sector. During <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Events#tabber-Blackout' target='_blank' rel='noopener'>Blackouts</a>, there is a chance that you can equip a <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Transmogrifying_Items#tabber-Strange_Labcoat' target='_blank' rel='noopener'>Strange Labcoat</a>. Keeping that lab coat equipped for too long will mutate you into a <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Sinox' target='_blank' rel='noopener'>Sinox</a>.",
+      img: "Labcoat_spawn_mainsecurity_1.png"
+    },
+    {
+      name: "Main Security Room — Taser",
+      category: "taser",
+      pos: [1704, 3640],
+      text: "A <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Taser' target='_blank' rel='noopener'>Taser</a> on a desk. Holding one out when coming into contact with a water source will cause you to mutate into a <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Ghost_Fox' target='_blank' rel='noopener'>Ghost Fox</a>.",
+      img: "Taser_spawn_mainsecurity_1.png"
+    },
+    {
+      name: "Main Security Room — Coffee",
+      category: "coffee",
+      pos: [1685, 3634],
+      text: "A <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Items#tabber-Coffee' target='_blank' rel='noopener'>Coffee</a> on a desk.",
+      img: "Coffee_spawn_mainsecurity_1.png"
+    },
+    {
+      name: "Main Security Room — Nunchucks",
+      category: "nunchucks",
+      pos: [1667, 3642],
+      text: "<a href='https://kaijuparadiseofficial.miraheze.org/wiki/Nunchucks' target='_blank' rel='noopener'>Nunchucks</a> on a desk.",
+      img: "Nunchucks_spawn_mainsecurity_1.png"
+    },
+    {
+      name: "Main Security Room — Bucket",
+      category: "bucket",
+      pos: [1818, 3755],
+      text: "A Bucket sitting on a pile of boxes. Stepping onto one and failing to remove it from your head will mutate you into a <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Catte' target='_blank' rel='noopener'>Catte</a> (<a href='https://kaijuparadiseofficial.miraheze.org/wiki/Buck' target='_blank' rel='noopener'>Buck</a> during <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Events#tabber-Blackout' target='_blank' rel='noopener'>Blackouts</a>).",
+      img: "Bucket_spawn_mainsecurity_1.png"
+    },
+    {
+      name: "Main Security Room — Fedora/Headphones",
+      category: "fedora",
+      pos: [1845, 3770],
+      text: "A Fedora on the second-lowest shelf of a metal rack (Headphones during <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Events#tabber-Blackout' target='_blank' rel='noopener'>Blackouts</a>). Stepping onto one and failing to remove it from your head will mutate you into a <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Fed' target='_blank' rel='noopener'>Fed</a> (<a href='https://kaijuparadiseofficial.miraheze.org/wiki/Jammer' target='_blank' rel='noopener'>Jammer</a> during Blackouts).",
+      img: "Fedora_spawn_mainsecurity_1.png"
+    },
+    {
+      name: "Main Security Room — Kiosk",
+      category: "kiosk",
+      pos: [1900, 3728],
+      text: "A <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Shop' target='_blank' rel='noopener'>Kiosk</a> near a fencing door.",
+      img: "Kiosk_mainsecurity_1.png"
+    },
+    {
+      name: "Main Security Room — Fencing Door",
+      category: "fencing",
+      pos: [1982, 3786],
+      text: "A Fencing Door near a kiosk. Knocking on one as a human will cause you to be kidnapped and mutated into a <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Thiefling' target='_blank' rel='noopener'>Thiefling</a>.",
+      img: "Fencing_mainsecurity_1.png"
+    },
+    {
+      name: "Main Security Room — Vending Machine",
+      category: "vendingmachine",
+      pos: [1777, 3916],
+      text: "A <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Vending_Machine' target='_blank' rel='noopener'>Vending Machine</a> near a couch.",
+      img: "Vendingmachine_spawn_mainsecurity_1.png"
+    },
+    {
+      name: "Main Security Room — Bat",
+      category: "bat",
+      pos: [1539, 3845],
+      text: "A <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Bat' target='_blank' rel='noopener'>Bat</a> leaning against a pillar.",
+      img: "Bat_spawn_mainsecurity_1.png"
+    },
+    {
+      name: "Main Security Room — Sunglasses/Shutter Shades",
+      category: "sunglasses",
+      pos: [1465, 3752],
+      text: "A pair of Sunglasses sitting on top of a cardboard box (Shutter Shades during <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Events#tabber-Blackout' target='_blank' rel='noopener'>Blackouts</a>). Stepping onto one and failing to remove it from your head will mutate you into a <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Shade' target='_blank' rel='noopener'>Shade</a> (<a href='https://kaijuparadiseofficial.miraheze.org/wiki/Night_Shade' target='_blank' rel='noopener'>Night Shade</a> during Blackouts).",
+      img: "Sunglasses_spawn_mainsecurity_1.png"
+    },
+    {
+      name: "Main Security Room — Screen",
+      category: "screen",
+      pos: [1476, 3771],
+      text: "A screen displaying the server's current player statistics. During <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Events#tabber-Blackout' target='_blank' rel='noopener'>Blackouts</a>, there is a chance for the screen to glow an ominous purple. Standing too long within this glow will mutate you into a <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Covrus' target='_blank' rel='noopener'>Covrus</a>.",
+      img: "Screen_mainsecurity_1.png"
+    },
+    {
+      name: "Main Security Room — Kiosk",
+      category: "kiosk",
+      pos: [1434, 3741],
+      text: "A <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Shop' target='_blank' rel='noopener'>Kiosk</a> near a pair of sunglasses.",
+      img: "Kiosk_mainsecurity_2.png"
+    },
+    {
+
+    // SECONDARY SECURITY ROOM
+
+      name: "Secondary Security Room — Long Pipe",
+      category: "longpipe",
+      pos: [1337, 3956],
+      text: "A <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Long_Pipe' target='_blank' rel='noopener'>Long Pipe</a> on top of a locker unit.",
+      img: "Longpipe_spawn_secondarysecurity_1.png"
+    },
+    {
+      name: "Secondary Security Room — Hazmat Suit",
+      category: "hazmat",
+      pos: [1406, 3807],
+      text: "A <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Hazmat_Suit' target='_blank' rel='noopener'>Hazmat Suit</a> on a box.",
+      img: "Hazmat_spawn_secondarysecurity_1.png"
+    },
+    {
+      name: "Secondary Security Room — Crystal Cluster",
+      category: "crystals",
+      pos: [1462, 3948],
+      text: "A Crystal Cluster sprouts from the walls. Touching one for too long will mutate you into a <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Kaiju' target='_blank' rel='noopener'>Kaiju</a> under normal circumstances, <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Manic' target='_blank' rel='noopener'>Manic</a> during a <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Events#tabber-Power_Outage' target='_blank' rel='noopener'>Power Outage</a>, or a <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Hebi' target='_blank' rel='noopener'>Hebi</a> during a <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Events#tabber-Blackout' target='_blank' rel='noopener'>Blackout</a>.",
+      img: "Crystals_secondarysecurity_1.png"
+    },
+    {
+      name: "Secondary Security Room — Stool",
+      category: "stool",
+      pos: [1308, 4052],
+      text: "A <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Stool' target='_blank' rel='noopener'>Stool</a> near a window.",
+      img: "Stool_spawn_secondarysecurity_1.png"
+    },
+    {
+      name: "Secondary Security Room — Taser",
+      category: "taser",
+      pos: [1258, 4085],
+      text: "A <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Taser' target='_blank' rel='noopener'>Taser</a> on a table. Holding one out when coming into contact with a water source will cause you to mutate into a <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Ghost_Fox' target='_blank' rel='noopener'>Ghost Fox</a>.",
+      img: "Taser_spawn_secondarysecurity_1.png"
+    },
+    {
+      name: "Secondary Security Room — Knife",
+      category: "knife",
+      pos: [1282, 4117],
+      text: "A <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Knife' target='_blank' rel='noopener'>Knife</a> on a table.",
+      img: "Knife_spawn_secondarysecurity_1.png"
+    },
+    {
+      name: "Secondary Security Room — Sledgehammer",
+      category: "sledgehammer",
+      pos: [1274, 4140],
+      text: "A <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Sledge_Hammer' target='_blank' rel='noopener'>Sledgehammer</a> on the second-lowest shelf of a blue metal rack.",
+      img: "Sledge_spawn_secondarysecurity_1.png"
+    },
+    {
+      name: "Secondary Security Room — Bricks",
+      category: "brick",
+      pos: [1067, 4205],
+      text: "A pile of <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Bricks' target='_blank' rel='noopener'>Bricks</a> on top of a box.",
+      img: "Bricks_spawn_secondarysecurity_1.png"
+    },
+    {
+      name: "Secondary Security Room — Stool",
+      category: "stool",
+      pos: [1107, 4131],
+      text: "A <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Stool' target='_blank' rel='noopener'>Stool</a> near a pile of boxes.",
+      img: "Stool_spawn_secondarysecurity_2.png"
+    },
+    {
+      name: "Secondary Security Room — Lemon Slice",
+      category: "lemon",
+      pos: [811, 3959],
+      text: "A <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Transmogrifying_Items#tabber-Lemon_Slice' target='_blank' rel='noopener'>Lemon Slice</a> on the second-lowest shelf of a metal rack.",
+      img: "Lemon_spawn_secondarysecurity_1.png"
+    },
+    {
+      name: "Secondary Security Room — Coffee",
+      category: "coffee",
+      pos: [708, 3797],
+      text: "A <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Items#tabber-Coffee' target='_blank' rel='noopener'>Coffee</a> on a desk.",
+      img: "Coffee_spawn_secondarysecurity_1.png"
+    },
+    {
+      name: "Secondary Security Room — Taser",
+      category: "taser",
+      pos: [700, 3669],
+      text: "A <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Taser' target='_blank' rel='noopener'>Taser</a> on a server. Holding one out when coming into contact with a water source will cause you to mutate into a <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Ghost_Fox' target='_blank' rel='noopener'>Ghost Fox</a>.",
+      img: "Taser_spawn_secondarysecurity_2.png"
+    },
+    {
+      name: "Secondary Security Room — Sledgehammer",
+      category: "sledgehammer",
+      pos: [545, 3824],
+      text: "A <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Sledge_Hammer' target='_blank' rel='noopener'>Sledgehammer</a> on the ground.",
+      img: "Sledge_spawn_secondarysecurity_2.png"
+    },
+    {
+
+    // TRANSIT HUB
+
+      name: "Transit Hub — Taser",
+      category: "taser",
+      pos: [448, 3832],
+      text: "A <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Taser' target='_blank' rel='noopener'>Taser</a> on a knocked-over bench. Holding one out when coming into contact with a water source will cause you to mutate into a <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Ghost_Fox' target='_blank' rel='noopener'>Ghost Fox</a>.",
+      img: "Taser_spawn_transithub_1.png"
+    },
+    {
+      name: "Transit Hub — Flashlight",
+      category: "flashlight",
+      pos: [457, 3721],
+      text: "A <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Items#tabber-Flashlight' target='_blank' rel='noopener'>Flashlight</a> on a bench.",
+      img: "Flashlight_spawn_transithub_1.png"
+    },
+    {
+      name: "Transit Hub — Bat",
+      category: "bat",
+      pos: [458, 3601],
+      text: "A <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Bat' target='_blank' rel='noopener'>Bat</a> leaning against a wall.",
+      img: "Bat__spawn_transithub_1.png"
+    },
+    {
+      name: "Transit Hub — Sign",
+      category: "sign",
+      pos: [245, 3763],
+      text: "A <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Items#tabber-Sign' target='_blank' rel='noopener'>Sign</a> on a seat.",
+      img: "Sign__spawn_transithub_1.png"
+    },
+    {
+      name: "Transit Hub — Axe Case",
+      category: "axe",
+      pos: [349, 3444],
+      text: "An <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Axe' target='_blank' rel='noopener'>Axe</a> case near a trolley.",
+      img: "Axe__spawn_transithub_1.png"
+    },
+    {
+      name: "Transit Hub — Vending Machine",
+      category: "vendingmachine",
+      pos: [667, 3550],
+      text: "A <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Vending_Machine' target='_blank' rel='noopener'>Vending Machine</a> near a gate.",
+      img: "Vendingmachine_spawn_transithub_1.png"
+    },
+    {
+      name: "Transit Hub — Screen",
+      category: "screen",
+      pos: [590, 3553],
+      text: "A screen displaying the server's current player statistics. During <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Events#tabber-Blackout' target='_blank' rel='noopener'>Blackouts</a>, there is a chance for the screen to glow an ominous purple. Standing too long within this glow will mutate you into a <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Covrus' target='_blank' rel='noopener'>Covrus</a>.",
+      img: "Screen_transithub_1.png"
+    },
+    {
+      name: "Transit Hub — Machete",
+      category: "machete",
+      pos: [572, 3541],
+      text: "A <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Machete' target='_blank' rel='noopener'>Machete</a> on top of a table.",
+      img: "Machete__spawn_transithub_1.png"
+    },
   ];
 
   // ---------- MAP SETUP ----------
@@ -1596,7 +1986,7 @@ const NoticeControl = L.Control.extend({
   options: { position: 'bottomright' },
   onAdd: function () {
     const div = L.DomUtil.create('div', 'map-notice');
-    div.innerHTML = 'Found a problem with the map? Contact <a href="https://kaijuparadiseofficial.miraheze.org/wiki/User:Ssmixx" target="_blank" rel="noopener">Dr. 🍉 (Ssmixx)</a> on Miraheze or Discord.';
+    div.innerHTML = 'Comments or concerns? Contact <a href="https://kaijuparadiseofficial.miraheze.org/wiki/User:Ssmixx" target="_blank" rel="noopener">Dr. 🍉 (Ssmixx)</a> on Miraheze or Discord!';
     L.DomEvent.disableClickPropagation(div);
     return div;
   }
