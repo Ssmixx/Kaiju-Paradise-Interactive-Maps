@@ -106,9 +106,43 @@
 }
 .map-notice a { color: #6ec6ff; }
   
+  /* ---------- Home screen ---------- */
+#home {
+  position: fixed; inset: 0; z-index: 2000;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  background: #16161b; color: #eee; text-align: center; padding: 20px;
+  transition: opacity .5s ease, visibility 0s linear 0s;
+}
+#home.hidden {
+  opacity: 0; visibility: hidden; pointer-events: none;
+  transition: opacity .5s ease, visibility 0s linear .5s;
+}
+#home h1 { margin: 0 0 8px; font: 700 2rem/1.2 sans-serif; }
+#home p { max-width: 480px; margin: 0 0 24px; color: #aaa; font: 16px/1.5 sans-serif; }
+.home-buttons { display: grid; grid-template-columns: repeat(2, minmax(130px, 200px)); gap: 12px; }
+.home-buttons button {
+  background: #1e1e24; color: #eee; border: 2px solid #ff6fa5; border-radius: 10px;
+  padding: 16px 12px; font: 600 16px sans-serif; cursor: pointer;
+  transition: background .2s, transform .2s;
+}
+.home-buttons button:hover { background: #2c2c35; transform: translateY(-2px); }
+
+/* ---------- Map fade + back button ---------- */
+#map { opacity: 0; transition: opacity .5s ease; }
+#map.visible { opacity: 1; }
+.back-btn {
+  background: #1e1e24; color: #eee; border: 2px solid #ff6fa5; border-radius: 8px;
+  padding: 6px 10px; font: 14px/1.2 sans-serif; cursor: pointer; user-select: none;
+}
+  
 </style>
 </head>
 <body>
+<div id="home">
+  <h1>Kaiju Paradise Interactive Maps</h1>
+  <p>Welcome! Pick a map below to start exploring.<br>This is a WIP project!</p>
+  <div class="home-buttons" id="homeButtons"></div>
+</div>
 <div id="map"></div>
 <script>
   
@@ -175,7 +209,8 @@ const groupInfo = {
 
   // ---------- PINS ----------
   // POS IS [Y,X] IN PIXELS FROM THE BOTTOM LEFT. 
-  const locations = [
+const pinsByMap = {
+  main: [
 
 // SKIN FRAGMENTS
       // All fragments/pieces for crafting skins.
@@ -1838,179 +1873,230 @@ const groupInfo = {
       text: "A <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Machete' target='_blank' rel='noopener'>Machete</a> on top of a table.",
       img: "Machete__spawn_transithub_1.png"
     },
-  ];
+  ],
+  hallows: [],
+  spoils: [],
+  
+};
 
   // ---------- MAP SETUP ----------
-  const bgImage = new Image();
-  bgImage.onload = () => {
-    const w = bgImage.naturalWidth, h = bgImage.naturalHeight;
-
-    const map = L.map('map', {
-      crs: L.CRS.Simple,
-      minZoom: -4,
-      maxZoom: 2
-    });
-
-    const bounds = [[0, 0], [h, w]];
-    L.imageOverlay('3.3.7_map.png', bounds).addTo(map);
-    map.fitBounds(bounds);
-    map.setMaxBounds([[-h * 0.25, -w * 0.25], [h * 1.25, w * 1.25]]);
-
-    // Build one layer group + one icon per category
-    const groups = {};
-    const icons = {};
-    const overlays = {};
-
-    for (const key in categories) {
-      const c = categories[key];
-      const [iw, ih] = c.size;
-      icons[key] = L.icon({
-        iconUrl: c.icon,
-        iconSize: c.size,
-        iconAnchor: [iw / 2, ih / 2],
-        popupAnchor: [0, -ih / 2]
-      });
-      groups[key] = L.layerGroup().addTo(map);   // visible by default
-      // The label can include the icon image so users see what they're toggling
-      overlays[`<img src="${c.icon}" alt=""> ${c.label}`] = groups[key];
-    }
-// Generate a popup color rule for each category
-let popupCss = "";
-for (const key in categories) {
-  popupCss += `.popup-${key} { --accent: ${categories[key].color}; }\n`;
-}
-const styleTag = document.createElement("style");
-styleTag.textContent = popupCss;
-document.head.appendChild(styleTag);
-    // Add each pin to its category's group
-    locations.forEach(loc => {
-      if (!groups[loc.category]) {
-        console.warn("Unknown category:", loc.category, "on pin", loc.name);
-        return;
-      }
-      const imgHtml = loc.img ? `<img src="${loc.img}" alt="${loc.name}">` : "";
-L.marker(loc.pos, { icon: icons[loc.category] })
-  .bindPopup(
-    `<h3 style="margin:0 0 6px">${loc.name}</h3>${imgHtml}<p>${loc.text}</p>`,
-    { className: `popup-${loc.category}` }
-  )
-  .addTo(groups[loc.category]);
-    });
-
-// ---------- GROUPED FILTER SIDEBAR ----------
-const GroupedControl = L.Control.extend({
-  options: { position: 'topright' },
-  onAdd: function () {
-const box = L.DomUtil.create('div', 'grouped-control');
-L.DomEvent.disableClickPropagation(box);
-L.DomEvent.disableScrollPropagation(box);
-
-// Open/close button for the whole sidebar
-const toggle = L.DomUtil.create('div', 'gc-toggle', box);
-const body = L.DomUtil.create('div', 'gc-body', box);
-const setOpen = (open) => {
-  body.style.display = open ? '' : 'none';
-  toggle.textContent = open ? 'Filters ▾' : 'Filters ▸';
-};
-setOpen(window.innerWidth > 600);   // starts closed on phones, open on larger screens
-toggle.addEventListener('click', () => setOpen(body.style.display === 'none'));
-
-    for (const gKey in groupInfo) {
-      const members = Object.keys(categories).filter(k => categories[k].group === gKey);
-      if (!members.length) continue;
-
-     const section = L.DomUtil.create('div', 'gc-section', body);
-      
-      // Header: arrow + master checkbox + title
-      const header = L.DomUtil.create('div', 'gc-header', section);
-      const arrow = L.DomUtil.create('span', 'gc-arrow', header);
-      arrow.textContent = '▾';
-      const master = L.DomUtil.create('input', '', header);
-      master.type = 'checkbox';
-      master.checked = true;
-      const title = L.DomUtil.create('span', 'gc-title', header);
-      title.textContent = groupInfo[gKey].label;
-
-      // List of categories in this section
-      const list = L.DomUtil.create('div', 'gc-list', section);
-      const boxes = {};
-
-      const syncMaster = () => {
-        const n = members.filter(k => boxes[k].checked).length;
-        master.checked = (n === members.length);
-        master.indeterminate = (n > 0 && n < members.length);
-      };
-
-      members.forEach(k => {
-        const c = categories[k];
-        const row = L.DomUtil.create('label', 'gc-row', list);
-        const cb = L.DomUtil.create('input', '', row);
-        cb.type = 'checkbox';
-        cb.checked = true;
-        const im = L.DomUtil.create('img', '', row);
-        im.src = c.icon;
-        im.alt = '';
-        const t = L.DomUtil.create('span', '', row);
-        t.textContent = c.label;
-        boxes[k] = cb;
-
-        cb.addEventListener('change', () => {
-          if (cb.checked) map.addLayer(groups[k]); else map.removeLayer(groups[k]);
-          syncMaster();
-        });
-      });
-
-      // Master checkbox toggles everything in the section
-      master.addEventListener('change', () => {
-        members.forEach(k => {
-          boxes[k].checked = master.checked;
-          if (master.checked) map.addLayer(groups[k]); else map.removeLayer(groups[k]);
-        });
-        master.indeterminate = false;
-      });
-      
-// Re-fit the popup once its image finishes loading
-map.on('popupopen', e => {
-  const img = e.popup.getElement().querySelector('img');
-  if (img && !img.complete) {
-    img.addEventListener('load', () => e.popup.update());
-  }
-});
-      // Click the arrow or title to collapse/expand the section
-      const toggleCollapse = () => {
-        const hidden = list.style.display === 'none';
-        list.style.display = hidden ? '' : 'none';
-        arrow.textContent = hidden ? '▾' : '▸';
-      };
-      arrow.addEventListener('click', toggleCollapse);
-      title.addEventListener('click', toggleCollapse);
-    }
-    return box;
-  }
-});
-new GroupedControl().addTo(map);
-
-    // ---------- CONTACT NOTICE ----------
-const NoticeControl = L.Control.extend({
-  options: { position: 'bottomright' },
-  onAdd: function () {
-    const div = L.DomUtil.create('div', 'map-notice');
-   div.innerHTML =
-  '<img src="KPWiki_logo.png" alt="KP Wiki logo">' +
-  '<span>Comments or concerns? Contact <a href="https://kaijuparadiseofficial.miraheze.org/wiki/User:Ssmixx" target="_blank" rel="noopener">Dr. 🍉 (Ssmixx)</a> on Miraheze or Discord!</span>';
-    L.DomEvent.disableClickPropagation(div);
-    return div;
-  }
-});
-new NoticeControl().addTo(map);
-    
-    // Click anywhere to see coordinates
-    map.on('click', e => {
-      const y = Math.round(e.latlng.lat), x = Math.round(e.latlng.lng);
-      L.popup().setLatLng(e.latlng).setContent(`[${y}, ${x}]`).openOn(map);
-    });
+  // ---------- MAPS ----------
+  // Keys must match the keys in pinsByMap above.
+  const maps = {
+    main:    { label: "Main Facility",   image: "3.3.7_map.png" },
+    hallows: { label: "Hallows Eve",     image: "hallows_3.3.7_map.png" },
+    spoils:  { label: "Summer Spoils",   image: "spoils_3.3.6_map.png" },
   };
-  bgImage.src = '3.3.7_map.png';
+
+  let map = null;
+  let groups = {};
+  const FADE_MS = 500;
+  const homeEl = document.getElementById('home');
+  const mapEl = document.getElementById('map');
+
+  // Popup outline colors (built once)
+  let popupCss = "";
+  for (const key in categories) {
+    popupCss += `.popup-${key} { --accent: ${categories[key].color}; }\n`;
+  }
+  const styleTag = document.createElement("style");
+  styleTag.textContent = popupCss;
+  document.head.appendChild(styleTag);
+
+  // ---------- GROUPED FILTER SIDEBAR ----------
+  const GroupedControl = L.Control.extend({
+    options: { position: 'topright' },
+    onAdd: function () {
+      const box = L.DomUtil.create('div', 'grouped-control');
+      L.DomEvent.disableClickPropagation(box);
+      L.DomEvent.disableScrollPropagation(box);
+
+      const toggle = L.DomUtil.create('div', 'gc-toggle', box);
+      const body = L.DomUtil.create('div', 'gc-body', box);
+      const setOpen = (open) => {
+        body.style.display = open ? '' : 'none';
+        toggle.textContent = open ? 'Filters ▾' : 'Filters ▸';
+      };
+      setOpen(window.innerWidth > 600);
+      toggle.addEventListener('click', () => setOpen(body.style.display === 'none'));
+
+      for (const gKey in groupInfo) {
+        // Only list categories that actually have pins on this map
+        const members = Object.keys(categories).filter(k =>
+          categories[k].group === gKey && groups[k] && groups[k].getLayers().length);
+        if (!members.length) continue;
+
+        const section = L.DomUtil.create('div', 'gc-section', body);
+        const header = L.DomUtil.create('div', 'gc-header', section);
+        const arrow = L.DomUtil.create('span', 'gc-arrow', header);
+        arrow.textContent = '▾';
+        const master = L.DomUtil.create('input', '', header);
+        master.type = 'checkbox';
+        master.checked = true;
+        const title = L.DomUtil.create('span', 'gc-title', header);
+        title.textContent = groupInfo[gKey].label;
+
+        const list = L.DomUtil.create('div', 'gc-list', section);
+        const boxes = {};
+
+        const syncMaster = () => {
+          const n = members.filter(k => boxes[k].checked).length;
+          master.checked = (n === members.length);
+          master.indeterminate = (n > 0 && n < members.length);
+        };
+
+        members.forEach(k => {
+          const c = categories[k];
+          const row = L.DomUtil.create('label', 'gc-row', list);
+          const cb = L.DomUtil.create('input', '', row);
+          cb.type = 'checkbox';
+          cb.checked = true;
+          const im = L.DomUtil.create('img', '', row);
+          im.src = c.icon;
+          im.alt = '';
+          const t = L.DomUtil.create('span', '', row);
+          t.textContent = c.label;
+          boxes[k] = cb;
+          cb.addEventListener('change', () => {
+            if (cb.checked) map.addLayer(groups[k]); else map.removeLayer(groups[k]);
+            syncMaster();
+          });
+        });
+
+        master.addEventListener('change', () => {
+          members.forEach(k => {
+            boxes[k].checked = master.checked;
+            if (master.checked) map.addLayer(groups[k]); else map.removeLayer(groups[k]);
+          });
+          master.indeterminate = false;
+        });
+
+        const toggleCollapse = () => {
+          const hidden = list.style.display === 'none';
+          list.style.display = hidden ? '' : 'none';
+          arrow.textContent = hidden ? '▾' : '▸';
+        };
+        arrow.addEventListener('click', toggleCollapse);
+        title.addEventListener('click', toggleCollapse);
+      }
+      return box;
+    }
+  });
+
+  // ---------- CONTACT NOTICE ----------
+  // (If you added the wiki logo, paste your own innerHTML line back in here.)
+  const NoticeControl = L.Control.extend({
+    options: { position: 'bottomright' },
+    onAdd: function () {
+      const div = L.DomUtil.create('div', 'map-notice');
+      div.innerHTML = 'Comments or concerns? Contact <a href="https://kaijuparadiseofficial.miraheze.org/wiki/User:Ssmixx" target="_blank" rel="noopener">Dr. 🍉 (Ssmixx)</a> on Miraheze or Discord!';
+      L.DomEvent.disableClickPropagation(div);
+      return div;
+    }
+  });
+
+  // ---------- BACK BUTTON ----------
+  const BackControl = L.Control.extend({
+    options: { position: 'topleft' },
+    onAdd: function () {
+      const b = L.DomUtil.create('div', 'back-btn');
+      b.textContent = '← All Maps';
+      L.DomEvent.disableClickPropagation(b);
+      b.addEventListener('click', showHome);
+      return b;
+    }
+  });
+
+  // ---------- BUILD A MAP ----------
+  function buildMap(key) {
+    const cfg = maps[key];
+    const probe = new Image();
+    probe.onerror = () => { console.error('Could not load map image:', cfg.image); showHome(); };
+    probe.onload = () => {
+      if (map) { map.remove(); map = null; }
+      const w = probe.naturalWidth, h = probe.naturalHeight;
+
+      map = L.map('map', { crs: L.CRS.Simple, minZoom: -4, maxZoom: 2 });
+      const bounds = [[0, 0], [h, w]];
+      L.imageOverlay(cfg.image, bounds).addTo(map);
+      map.fitBounds(bounds);
+      map.setMaxBounds([[-h * 0.25, -w * 0.25], [h * 1.25, w * 1.25]]);
+
+      // One icon + one layer group per category
+      groups = {};
+      const icons = {};
+      for (const k in categories) {
+        const c = categories[k];
+        const [iw, ih] = c.size;
+        icons[k] = L.icon({
+          iconUrl: c.icon, iconSize: c.size,
+          iconAnchor: [iw / 2, ih / 2], popupAnchor: [0, -ih / 2]
+        });
+        groups[k] = L.layerGroup().addTo(map);
+      }
+
+      // Only this map's pins
+      (pinsByMap[key] || []).forEach(loc => {
+        if (!groups[loc.category]) {
+          console.warn("Unknown category:", loc.category, "on pin", loc.name);
+          return;
+        }
+        const imgHtml = loc.img ? `<img src="${loc.img}" alt="${loc.name}">` : "";
+        L.marker(loc.pos, { icon: icons[loc.category] })
+          .bindPopup(
+            `<h3 style="margin:0 0 6px">${loc.name}</h3>${imgHtml}<p>${loc.text}</p>`,
+            { className: `popup-${loc.category}` }
+          )
+          .addTo(groups[loc.category]);
+      });
+
+      new GroupedControl().addTo(map);
+      new BackControl().addTo(map);
+      new NoticeControl().addTo(map);
+
+      // Re-fit popups once their image loads
+      map.on('popupopen', e => {
+        const img = e.popup.getElement().querySelector('img');
+        if (img && !img.complete) {
+          img.addEventListener('load', () => e.popup.update());
+        }
+      });
+
+      // Click anywhere to see coordinates
+      map.on('click', e => {
+        const y = Math.round(e.latlng.lat), x = Math.round(e.latlng.lng);
+        L.popup().setLatLng(e.latlng).setContent(`[${y}, ${x}]`).openOn(map);
+      });
+
+      mapEl.classList.add('visible');
+    };
+    probe.src = cfg.image;
+  }
+
+  // ---------- SCREEN SWITCHING ----------
+  function openMap(key) {
+    homeEl.classList.add('hidden');   // home fades out
+    buildMap(key);                    // map fades in
+  }
+
+  function showHome() {
+    mapEl.classList.remove('visible');
+    homeEl.classList.remove('hidden');
+    setTimeout(() => {
+      if (map && !mapEl.classList.contains('visible')) { map.remove(); map = null; }
+    }, FADE_MS);
+  }
+
+  // ---------- HOME BUTTONS ----------
+  const homeButtons = document.getElementById('homeButtons');
+  for (const key in maps) {
+    const b = document.createElement('button');
+    b.textContent = maps[key].label;
+    b.addEventListener('click', () => openMap(key));
+    homeButtons.appendChild(b);
+  }
 </script>
+</body>
+</html>
 </body>
 </html>
