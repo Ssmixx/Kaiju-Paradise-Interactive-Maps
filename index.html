@@ -2,7 +2,7 @@
 <html>
 <head>
   <meta charset="utf-8">
-  <title>Kaiju Paradise Map</title>
+  <title>KP Interactive Maps</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -119,11 +119,20 @@
 }
 #home h1 { margin: 0 0 8px; font: 700 2rem/1.2 sans-serif; }
 #home p { max-width: 480px; margin: 0 0 24px; color: #aaa; font: 16px/1.5 sans-serif; }
-.home-buttons { display: grid; grid-template-columns: repeat(2, minmax(130px, 200px)); gap: 12px; }
+.home-logo { width: 120px; max-width: 40vw; height: auto; margin-bottom: 12px; }
+.home-buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
 .home-buttons button {
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  width: 170px;
   background: #1e1e24; color: #eee; border: 2px solid #ff6fa5; border-radius: 10px;
-  padding: 16px 12px; font: 600 16px sans-serif; cursor: pointer;
+  padding: 14px 12px; font: 600 16px sans-serif; cursor: pointer;
   transition: background .2s, transform .2s;
+}
+.home-buttons button img { width: 64px; height: 64px; object-fit: contain; }
+
+@media (max-width: 600px) {
+  .home-buttons button { width: 140px; }
+  .home-buttons button img { width: 48px; height: 48px; }
 }
 .home-buttons button:hover { background: #2c2c35; transform: translateY(-2px); }
 
@@ -139,8 +148,9 @@
 </head>
 <body>
 <div id="home">
+  <img class="home-logo" src="KPWiki_logo.png" alt="Kaiju Paradise logo">
   <h1>Kaiju Paradise Interactive Maps</h1>
-  <p>Welcome! Pick a map below to start exploring.<br>This is a WIP project!</p>
+  <p>Welcome! Pick a map below to start exploring.<br><b>This is a WIP project!</b></p>
   <div class="home-buttons" id="homeButtons"></div>
 </div>
 <div id="map"></div>
@@ -1882,11 +1892,11 @@ const pinsByMap = {
   // ---------- MAP SETUP ----------
   // ---------- MAPS ----------
   // Keys must match the keys in pinsByMap above.
-  const maps = {
-    main:    { label: "Main Facility",   image: "3.3.7_map.png" },
-    hallows: { label: "Hallows Eve",     image: "hallows_3.3.7_map.png" },
-    spoils:  { label: "Summer Spoils",   image: "spoils_3.3.6_map.png" },
-  };
+const maps = {
+  main:    { label: "Main Facility", image: "3.3.7_map.png",         icon: "MainIcon.png" },
+  hallows: { label: "Hallows Eve",   image: "hallows_3.3.7_map.png", icon: "HallowsIcon2026.png" },
+  spoils:  { label: "Summer Spoils", image: "spoils_3.3.6_map.png",  icon: "SummerSpoilsIcon2026.png" }
+};
 
   let map = null;
   let groups = {};
@@ -1989,7 +1999,7 @@ const pinsByMap = {
     options: { position: 'bottomright' },
     onAdd: function () {
       const div = L.DomUtil.create('div', 'map-notice');
-      div.innerHTML = 'Comments or concerns? Contact <a href="https://kaijuparadiseofficial.miraheze.org/wiki/User:Ssmixx" target="_blank" rel="noopener">Dr. 🍉 (Ssmixx)</a> on Miraheze or Discord!';
+      div.innerHTML = '<span>Comments or concerns? Contact <a href="https://kaijuparadiseofficial.miraheze.org/wiki/User:Ssmixx" target="_blank" rel="noopener">Dr. 🍉 (Ssmixx)</a> on Miraheze or Discord!</span>';
       L.DomEvent.disableClickPropagation(div);
       return div;
     }
@@ -2088,15 +2098,21 @@ const pinsByMap = {
   }
 
   // ---------- HOME BUTTONS ----------
-  const homeButtons = document.getElementById('homeButtons');
-  for (const key in maps) {
-    const b = document.createElement('button');
-    b.textContent = maps[key].label;
-    b.addEventListener('click', () => openMap(key));
-    homeButtons.appendChild(b);
+const homeButtons = document.getElementById('homeButtons');
+for (const key in maps) {
+  const b = document.createElement('button');
+  if (maps[key].icon) {
+    const im = document.createElement('img');
+    im.src = maps[key].icon;
+    im.alt = '';
+    b.appendChild(im);
   }
+  const t = document.createElement('span');
+  t.textContent = maps[key].label;
+  b.appendChild(t);
+  b.addEventListener('click', () => openMap(key));
+  homeButtons.appendChild(b);
+}
 </script>
-</body>
-</html>
 </body>
 </html>
