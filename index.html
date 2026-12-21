@@ -197,6 +197,7 @@ const categories = {
  toxicbarrels: { group: "ray",   label: "Toxic Barrels",              icon: "toxicbarrels_icon.png", size: [40, 40], color: "#10c7f9" },
 
   // ----- BOTH -----
+ qmark3:         { group: "both", label: "???'s Shop",          icon: "Qmark3_icon.png",       size: [40, 40], color: "#f1c94f" },
  bandit:         { group: "both", label: "Bandit's Shop",       icon: "Bandit_icon.png",       size: [40, 40], color: "#f1c94f" },
  box:            { group: "both", label: "Deposit Boxes",       icon: "Box_icon.png",          size: [40, 40], color: "#f1c94f" },
  coffee:         { group: "both", label: "Coffees",             icon: "Coffee_icon.png",       size: [40, 40], color: "#f1c94f" },
@@ -314,7 +315,7 @@ const pinsByMap = {
       img: "Machete_spawn_primarycaves_1.png"
     },
     {
-      name: "Crystal Clusters",
+      name: "Primary Caves — Crystal Clusters",
       category: "crystals",
       pos: [2970, 894],
       text: "Crystal Clusters line the walls and ceilings of the Crystal Caves. Touching one for too long will mutate you into a <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Kaiju' target='_blank' rel='noopener'>Kaiju</a> under normal circumstances, <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Manic' target='_blank' rel='noopener'>Manic</a> during a <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Events#tabber-Power_Outage' target='_blank' rel='noopener'>Power Outage</a>, or a <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Hebi' target='_blank' rel='noopener'>Hebi</a> during a <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Events#tabber-Blackout' target='_blank' rel='noopener'>Blackout</a>.",
@@ -1887,6 +1888,8 @@ const pinsByMap = {
     },
   ],
 
+
+  
 // HALLOWS EVE MAP ------------------------------------------------------------------
   hallows: [
 
@@ -1896,120 +1899,292 @@ const pinsByMap = {
       category: "icicles",
       pos: [265, 205],
       text: "Loose Icicles hang from the ceiling that fall when walked under. Getting hit by one of these will mutate you into a <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Shimo' target='_blank' rel='noopener'>Shimo</a>.",
-      img: "Icicles_spawn_cafeteria1.png"
+      img: "Icicles_spawn_hallows_cafeteria1.png"
     },
     {
       name: "Kitchen — Sign",
       category: "sign",
       pos: [277, 188],
       text: "A <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Items#tabber-Sign' target='_blank' rel='noopener'>Sign</a> sitting atop a counter.",
-      img: "Sign_spawn_cafeteria1.png"
+      img: "Sign_spawn_hallows_cafeteria1.png"
     },
     {
       name: "Kitchen — Soap Dispenser",
-      category: "sign",
+      category: "soap",
       pos: [293, 188],
       text: "A Soap Dispenser near a water basin. Interacting with one too many times will cause you to mutate into <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Sircu' target='_blank' rel='noopener'>Sircu</a> (<a href='https://kaijuparadiseofficial.miraheze.org/wiki/Dagoda' target='_blank' rel='noopener'>Dagoda</a> during <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Events#tabber-Power_Outage' target='_blank' rel='noopener'>Power Outages</a> and <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Events#tabber-Blackout' target='_blank' rel='noopener'>Blackouts</a>).",
-      img: "Sign_spawn_cafeteria1.png"
+      img: "Soap_spawn_hallows_cafeteria1.png"
     },
     {
       name: "Kitchen — Bottles",
       category: "bottle",
       pos: [354, 188],
       text: "A few <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Bottle' target='_blank' rel='noopener'>Bottles</a> lined up on a shelf.",
-      img: "Bottle_spawn_cafeteria1.png"
+      img: "Bottle_spawn_hallows_cafeteria1.png"
     },
     {
       name: "Kitchen — Fencing Door",
       category: "fencing",
       pos: [377, 193],
       text: "A Fencing Door near a pair of dressers. Knocking on one as a human will cause you to be kidnapped and mutated into a <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Thiefling' target='_blank' rel='noopener'>Thiefling</a>.",
-      img: "Fencing_spawn_cafeteria1.png"
+      img: "Fencing_spawn_hallows_cafeteria1.png"
     },
     {
       name: "Kitchen — Axe Case",
       category: "axe",
       pos: [376, 223],
       text: "An <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Axe' target='_blank' rel='noopener'>Axe</a> case near a pumpkin.",
-      img: "Axe_spawn_cafeteria1.png"
+      img: "Axe_spawn_hallows_cafeteria1.png"
     },
     {
       name: "Kitchen — Coffee",
       category: "coffee",
       pos: [283, 235],
       text: "A <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Items#tabber-Coffee' target='_blank' rel='noopener'>Coffee</a> on a countertop near a cheese wheel.",
-      img: "Coffee_spawn_cafeteria1.png"
+      img: "Coffee_spawn_hallows_cafeteria1.png"
     },
     {
       name: "Cafeteria — Stools",
       category: "stool",
       pos: [318, 239],
       text: "<a href='https://kaijuparadiseofficial.miraheze.org/wiki/Stool' target='_blank' rel='noopener'>Stools</a> up against an island countertop.",
-      img: "Stool_spawn_cafeteria1.png"
+      img: "Stool_spawn_hallows_cafeteria1.png"
     },
     {
       name: "Cafeteria — Knife",
       category: "knife",
       pos: [240, 236],
       text: "A <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Knife' target='_blank' rel='noopener'>Knife</a> stuck in the side of a barrel.",
-      img: "Knife_spawn_cafeteria1.png"
+      img: "Knife_spawn_hallows_cafeteria1.png"
     },
     {
       name: "Cafeteria — Medkit",
       category: "medkit",
       pos: [241, 283],
       text: "A <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Medkit' target='_blank' rel='noopener'>Medkit</a> on the lowest shelf of a wooden rack.",
-      img: "Medkit_spawn_cafeteria1.png"
+      img: "Medkit_spawn_hallows_cafeteria1.png"
     },
     {
       name: "Cafeteria — Stools",
       category: "stool",
       pos: [299, 270],
       text: "<a href='https://kaijuparadiseofficial.miraheze.org/wiki/Stool' target='_blank' rel='noopener'>Stools</a> are scattered around the cafeteria.",
-      img: "Bottles_stools_cafeteria1.png"
+      img: "Bottles_stools_hallows_cafeteria1.png"
     },
     {
       name: "Cafeteria — Bottles",
       category: "bottle",
       pos: [310, 270],
       text: "<a href='https://kaijuparadiseofficial.miraheze.org/wiki/Bottle' target='_blank' rel='noopener'>Bottles</a> are scattered around the cafeteria.",
-      img: "Bottles_stools_cafeteria1.png"
+      img: "Bottles_stools_hallows_cafeteria1.png"
     },
     {
       name: "Cafeteria — Sunglasses/Shutter Shades",
       category: "sunglasses",
       pos: [263, 249],
       text: "A pair of Sunglasses sitting on top of a table (Shutter Shades during <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Events#tabber-Blackout' target='_blank' rel='noopener'>Blackouts</a>). Stepping onto one and failing to remove it from your head will mutate you into a <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Shade' target='_blank' rel='noopener'>Shade</a> (<a href='https://kaijuparadiseofficial.miraheze.org/wiki/Night_Shade' target='_blank' rel='noopener'>Night Shade</a> during Blackouts).",
-      img: "Sunglasses_spawn_cafeteria1.png"
+      img: "Sunglasses_spawn_hallows_cafeteria1.png"
     },
     {
       name: "Cafeteria — Watermelon Slice",
       category: "melon",
       pos: [355, 274],
       text: "A <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Transmogrifying_Items#tabber-Watermelon' target='_blank' rel='noopener'>Watermelon Slice</a> in the mouth of a jack-o-lantern.",
-      img: "Melon_spawn_cafeteria1.png"
+      img: "Melon_spawn_hallows_cafeteria1.png"
+    },
+    {
+      name: "Cafeteria — Bottles",
+      category: "bottle",
+      pos: [270, 365],
+      text: "<a href='https://kaijuparadiseofficial.miraheze.org/wiki/Bottle' target='_blank' rel='noopener'>Bottles</a> are scattered on the tables.",
+      img: "Bottles_stools_hallows_cafeteria2.png"
+    },
+    {
+      name: "Cafeteria — Stools",
+      category: "stool",
+      pos: [270, 343],
+      text: "<a href='https://kaijuparadiseofficial.miraheze.org/wiki/Stool' target='_blank' rel='noopener'>Stools</a> are scattered around the cafeteria.",
+      img: "Bottles_stools_hallows_cafeteria2.png"
+    },
+    {
+      name: "Cafeteria — Screen",
+      category: "screen",
+      pos: [240, 320],
+      text: "A screen displaying the server's current player statistics. During <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Events#tabber-Blackout' target='_blank' rel='noopener'>Blackouts</a>, there is a chance for the screen to glow an ominous purple. Standing too long within this glow will mutate you into a <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Covrus' target='_blank' rel='noopener'>Covrus</a>.",
+      img: "Screen_hallows_cafeteria.png"
+    },
+    {
+      name: "Cafeteria — Flashlight",
+      category: "flashlight",
+      pos: [288, 389],
+      text: "A <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Items#tabber-Flashlight' target='_blank' rel='noopener'>Flashlight</a> on a table.",
+      img: "Flashlight_spawn_hallows_cafeteria1.png"
+    },
+    {
+      name: "Cafeteria — Fedora/Headphones",
+      category: "fedora",
+      pos: [240, 431],
+      text: "A Fedora atop a box (Headphones during <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Events#tabber-Blackout' target='_blank' rel='noopener'>Blackouts</a>). Stepping onto one and failing to remove it from your head will mutate you into a <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Fed' target='_blank' rel='noopener'>Fed</a> (<a href='https://kaijuparadiseofficial.miraheze.org/wiki/Jammer' target='_blank' rel='noopener'>Jammer</a> during Blackouts).",
+      img: "Fedora_spawn_hallows_cafeteria1.png"
+    },
+    {
+      name: "Cafeteria — Katana",
+      category: "katana",
+      pos: [222, 419],
+      text: "A <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Katana' target='_blank' rel='noopener'>Katana</a> wedged into a stalagmite.",
+      img: "Katana_spawn_hallows_cafeteria1.png"
+    },
+    {
+      name: "Cafeteria — Crystal Clusters",
+      category: "crystals",
+      pos: [215, 412],
+      text: "A few Crystal clusters line the walls in this area. Touching one for too long will mutate you into a <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Kaiju' target='_blank' rel='noopener'>Kaiju</a> under normal circumstances, <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Manic' target='_blank' rel='noopener'>Manic</a> during a <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Events#tabber-Power_Outage' target='_blank' rel='noopener'>Power Outage</a>, or a <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Hebi' target='_blank' rel='noopener'>Hebi</a> during a <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Events#tabber-Blackout' target='_blank' rel='noopener'>Blackout</a>.",
+      img: "Crystalcluster_ores_cafeteria.png"
+    },
+    {
+      name: "Cafeteria — Ore Clusters",
+      category: "ores",
+      pos: [215, 402],
+      text: "A few ore clusters line the walls. Holding one in your inventory for too long will mutate you into <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Koseki' target='_blank' rel='noopener'>Koseki</a>.",
+      img: "Crystalcluster_ores_cafeteria.png"
+    },
+    {
+      name: "Cafeteria — Bat",
+      category: "bat",
+      pos: [341, 317],
+      text: "A <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Bat' target='_blank' rel='noopener'>Bat</a> on top of a box.",
+      img: "Bat_spawn_hallows_cafeteria1.png"
+    },
+    {
+      name: "Cafeteria — Axe Case",
+      category: "axe",
+      pos: [313, 384],
+      text: "An <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Axe' target='_blank' rel='noopener'>Axe</a> case near a suit of armor.",
+      img: "Axe_spawn_hallows_cafeteria2.png"
+    },
+    {
+      name: "Cafeteria — Machete",
+      category: "machete",
+      pos: [337, 384],
+      text: "A <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Machete' target='_blank' rel='noopener'>Machete</a> wedged into a barrel near a suit of armor.",
+      img: "Machete_spawn_hallows_cafeteria1.png"
     },
     {
       name: "Cafeteria — Vending Machine",
       category: "vendingmachine",
-      pos: [401, 218],
-      text: "A <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Vending_Machine' target='_blank' rel='noopener'>Vending Machine</a> nestled in a corner.",
-      img: "Vendingmachine_spawn_cafeteria1.png"
+      pos: [311, 395],
+      text: "A <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Vending_Machine' target='_blank' rel='noopener'>Vending Machine</a> beside a bookshelf.",
+      img: "Vendingmachine_spawn_hallows_cafeteria2.png"
     },
     {
-      name: "Cafeteria — Strange Flower",
+      name: "Cafeteria — Bottles",
+      category: "bottle",
+      pos: [335, 395],
+      text: "<a href='https://kaijuparadiseofficial.miraheze.org/wiki/Bottle' target='_blank' rel='noopener'>Bottles</a> on a bookshelf.",
+      img: "Bottle_spawn_hallows_cafeteria4.png"
+    },
+    {
+      name: "Cafeteria — Bucket",
+      category: "bucket",
+      pos: [354, 327],
+      text: "A Bucket on a stack of wooden shelves. Stepping onto one and failing to remove it from your head will mutate you into a <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Catte' target='_blank' rel='noopener'>Catte</a> (<a href='https://kaijuparadiseofficial.miraheze.org/wiki/Buck' target='_blank' rel='noopener'>Buck</a> during <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Events#tabber-Blackout' target='_blank' rel='noopener'>Blackouts</a>).",
+      img: "Bucket_spawn_hallows_cafeteria1.png"
+    },
+    {
+      name: "Cafeteria — Medkit",
+      category: "medkit",
+      pos: [388, 396],
+      text: "A <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Medkit' target='_blank' rel='noopener'>Medkit</a> next to a pumpkin.",
+      img: "Medkit_spawn_hallows_cafeteria2.png"
+    },
+    {
+
+      name: "Balcony — Vending Machine",
+      category: "vendingmachine",
+      pos: [401, 218],
+      text: "A <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Vending_Machine' target='_blank' rel='noopener'>Vending Machine</a> nestled in a corner.",
+      img: "Vendingmachine_spawn_hallows_cafeteria1.png"
+    },
+    {
+      name: "Balcony  — Strange Flower",
       category: "flower",
       pos: [451, 216],
       text: "A Strange Flower grows here. Touching one for too long will mutate you into a <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Azarue' target='_blank' rel='noopener'>Azarue</a>.",
       img: "Strangeflower_spawn_cafeteria1.png"
     },
     {
-      name: "Kitchen — Bottle",
+      name: "Balcony — Bottle",
       category: "bottle",
-      pos: [428, 324],
+      pos: [354, 188],
       text: "A <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Bottle' target='_blank' rel='noopener'>Bottle</a> on top of a stack of crates.",
-      img: "Bottle_spawn_cafeteria2.png"
+      img: "Bottle_spawn_hallows_cafeteria2.png"
     },
+    {
+      name: "Balcony — Bottle",
+      category: "bottle",
+      pos: [404, 362],
+      text: "A <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Bottle' target='_blank' rel='noopener'>Bottle</a> on the middle shelf of a bookshelf.",
+      img: "Bottle_spawn_hallows_cafeteria3.png"
+    },
+    {
+      name: "Balcony — Sign",
+      category: "sign",
+      pos: [402, 374],
+      text: "A <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Items#tabber-Sign' target='_blank' rel='noopener'>Sign</a> sitting on the lowest shelf of a bookshelf.",
+      img: "Sign_spawn_hallows_cafeteria2.png"
+    },
+    {
+      name: "Balcony — Strange Flowers",
+      category: "flower",
+      pos: [449, 470],
+      text: "Strange Flowers grow here. Touching one for too long will mutate you into a <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Azarue' target='_blank' rel='noopener'>Azarue</a>.",
+      img: "Strangeflower_hallows_spawn_cafeteria2.png"
+    },
+    {
+      name: "Balcony — Toxic Barrel",
+      category: "toxicbarrels",
+      pos: [420, 364],
+      text: "A Toxic Barrel sitting next to a pillar. Hitting it and promptly standing in the spilt puddles will mutate you into a <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Toxic_Rabbit' target='_blank' rel='noopener'>Toxic Rabbit</a> (<a href='https://kaijuparadiseofficial.miraheze.org/wiki/Nuclear_Rabbit' target='_blank' rel='noopener'>Nuclear Rabbit</a> during <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Events#tabber-Blackout' target='_blank' rel='noopener'>Blackouts</a>).",
+      img: "Toxicbarrel_spawn_hallows_cafeteria1.png"
+    },
+    {
+      name: "Balcony — ???'s Shop",
+      category: "qmark3",
+      pos: [478, 264],
+      text: "<a href='https://kaijuparadiseofficial.miraheze.org/wiki/Shop' target='_blank' rel='noopener'>???'s Shop</a>, set up inside of a wall.",
+      img: "Qmark3_hallows_cafeteria1.png"
+    },
+    {
+      name: "Balcony — Stool",
+      category: "stool",
+      pos: [496, 216],
+      text: "A <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Stool' target='_blank' rel='noopener'>Stool</a> near a ledge.",
+      img: "Stool_spawn_hallows_cafeteria2.png"
+    },
+    {
+      name: "Balcony — Toxic Barrels",
+      category: "toxicbarrels",
+      pos: [490, 320],
+      text: "Toxic Barrels line the walkway. Hitting it and promptly standing in the spilt puddles will mutate you into a <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Toxic_Rabbit' target='_blank' rel='noopener'>Toxic Rabbit</a> (<a href='https://kaijuparadiseofficial.miraheze.org/wiki/Nuclear_Rabbit' target='_blank' rel='noopener'>Nuclear Rabbit</a> during <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Events#tabber-Blackout' target='_blank' rel='noopener'>Blackouts</a>).",
+      img: "Toxicbarrel_spawn_hallows_cafeteria2.png"
+    },
+    {
+      name: "Balcony — Bricks",
+      category: "toxicbarrels",
+      pos: [480, 404],
+      text: "A pile of <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Bricks' target='_blank' rel='noopener'>Bricks</a> against a pillar.",
+      img: "Bricks_spawn_hallows_cafeteria1.png"
+    },
+    {
+      name: "Balcony — Toxic Barrels",
+      category: "toxicbarrels",
+      pos: [545, 486],
+      text: "Toxic Barrels line the walkway. Hitting it and promptly standing in the spilt puddles will mutate you into a <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Toxic_Rabbit' target='_blank' rel='noopener'>Toxic Rabbit</a> (<a href='https://kaijuparadiseofficial.miraheze.org/wiki/Nuclear_Rabbit' target='_blank' rel='noopener'>Nuclear Rabbit</a> during <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Events#tabber-Blackout' target='_blank' rel='noopener'>Blackouts</a>).",
+      img: "Toxicbarrel_spawn_hallows_cafeteria3.png"
+    },
+
+  
+
 
     
   ],
