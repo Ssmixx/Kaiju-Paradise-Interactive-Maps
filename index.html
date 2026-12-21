@@ -2045,21 +2045,45 @@ const maps = {
         groups[k] = L.layerGroup().addTo(map);
       }
 
-      // Only this map's pins
-      (pinsByMap[key] || []).forEach(loc => {
-        if (!groups[loc.category]) {
-          console.warn("Unknown category:", loc.category, "on pin", loc.name);
-          return;
-        }
-        const imgHtml = loc.img ? `<img src="${loc.img}" alt="${loc.name}">` : "";
-        L.marker(loc.pos, { icon: icons[loc.category] })
-          .bindPopup(
-            `<h3 style="margin:0 0 6px">${loc.name}</h3>${imgHtml}<p>${loc.text}</p>`,
-            { className: `popup-${loc.category}` }
-          )
-          .addTo(groups[loc.category]);
-      });
+// Only this map's pins
+const pins = pinsByMap[key] || [];
 
+// Find pins that share the exact same position
+const stacks = {};
+pins.forEach(p => {
+  const id = p.pos.join(',');
+  if (!stacks[id]) stacks[id] = [];
+  stacks[id].push(p);
+});
+
+pins.forEach(loc => {
+  if (!groups[loc.category]) {
+    console.warn("Unknown category:", loc.category, "on pin", loc.name);
+    return;
+  }
+
+  // Spread stacked pins sideways (in screen pixels, so it holds at any zoom)
+  const stack = stacks[loc.pos.join(',')];
+  const spacing = 34;
+  const shift = (stack.indexOf(loc) - (stack.length - 1) / 2) * spacing;
+
+  const c = categories[loc.category];
+  const [iw, ih] = c.size;
+  const icon = stack.length === 1 ? icons[loc.category] : L.icon({
+    iconUrl: c.icon,
+    iconSize: c.size,
+    iconAnchor: [iw / 2 - shift, ih / 2],
+    popupAnchor: [shift, -ih / 2]
+  });
+
+  const imgHtml = loc.img ? `<img src="${loc.img}" alt="${loc.name}">` : "";
+  L.marker(loc.pos, { icon })
+    .bindPopup(
+      `<h3 style="margin:0 0 6px">${loc.name}</h3>${imgHtml}<p>${loc.text}</p>`,
+      { className: `popup-${loc.category}` }
+    )
+    .addTo(groups[loc.category]);
+});
       new GroupedControl().addTo(map);
       new BackControl().addTo(map);
       new NoticeControl().addTo(map);
