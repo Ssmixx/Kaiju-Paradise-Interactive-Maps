@@ -24,9 +24,9 @@
 }
 .leaflet-popup-content img {
   display: block;
-  width: 250px;
-  max-width: 100%;
-  height: auto;
+  width: 100%;
+  aspect-ratio: 620 / 522;
+  object-fit: cover;
   border-radius: 4px;
 }
 .leaflet-popup-content a {
@@ -109,10 +109,23 @@
   /* ---------- Home screen ---------- */
 #home {
   position: fixed; inset: 0; z-index: 2000;
-  display: flex; flex-direction: column; align-items: center; justify-content: center;
-  background: #16161b; color: #eee; text-align: center; padding: 20px;
+  display: flex; flex-direction: column; align-items: center;
+  justify-content: center;
+  justify-content: safe center;
+  overflow-y: auto;
+  background:
+    linear-gradient(rgba(22, 22, 27, 0.78), rgba(22, 22, 27, 0.78)),
+    url("Homebackground.png") center / cover no-repeat,
+    #16161b;
+  color: #eee; text-align: center; padding: 20px;
   transition: opacity .5s ease, visibility 0s linear 0s;
 }
+#home .home-credit {
+  max-width: 460px; margin: 28px 0 0;
+  color: #aaa; font: 14px/1.5 sans-serif;
+}
+#home .home-credit b { color: #eee; }
+#home .home-credit a { color: #6ec6ff; }
 #home.hidden {
   opacity: 0; visibility: hidden; pointer-events: none;
   transition: opacity .5s ease, visibility 0s linear .5s;
@@ -122,17 +135,17 @@
 .home-logo { width: 120px; max-width: 40vw; height: auto; margin-bottom: 12px; }
 .home-buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
 .home-buttons button {
-  display: flex; flex-direction: column; align-items: center; gap: 8px;
-  width: 170px;
-  background: #1e1e24; color: #eee; border: 2px solid #ff6fa5; border-radius: 10px;
-  padding: 14px 12px; font: 600 16px sans-serif; cursor: pointer;
+  display: flex; flex-direction: column; align-items: center; gap: 10px;
+  width: 220px;
+  background: #1e1e24; color: #eee; border: 2px solid #ff6fa5; border-radius: 12px;
+  padding: 18px 14px; font: 600 19px sans-serif; cursor: pointer;
   transition: background .2s, transform .2s;
 }
-.home-buttons button img { width: 64px; height: 64px; object-fit: contain; }
+.home-buttons button img { width: 100px; height: 100px; object-fit: contain; }
 
 @media (max-width: 600px) {
-  .home-buttons button { width: 140px; }
-  .home-buttons button img { width: 48px; height: 48px; }
+  .home-buttons button { width: 150px; font-size: 16px; }
+  .home-buttons button img { width: 72px; height: 72px; }
 }
 .home-buttons button:hover { background: #2c2c35; transform: translateY(-2px); }
 
@@ -152,6 +165,10 @@
   <h1>Kaiju Paradise Interactive Maps</h1>
   <p>Welcome! Pick a map below to start exploring.<br><b>This is a WIP project!</b></p>
   <div class="home-buttons" id="homeButtons"></div>
+  <p class="home-credit">
+    Made by <a href="https://kaijuparadiseofficial.miraheze.org/wiki/User:Ssmixx" target="_blank" rel="noopener">Ssmixx</a> on Miraheze.<br>
+    <b>I'm the only one who can edit these maps, so please contact me directly with any errors, missing pins, or suggestions!</b>
+  </p>
 </div>
 <div id="map"></div>
 <script>
@@ -1352,7 +1369,7 @@ const pinsByMap = {
       category: "kiosk",
       pos: [2102, 3102],
       text: "A <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Shop' target='_blank' rel='noopener'>Kiosk</a> sitting in front of a window.",
-      img: "Kiosk_garden_1.png"
+      img: "Kiosk__garden_1.png"
     },
     {
       name: "Garden — Crowbar",
@@ -1893,7 +1910,8 @@ const pinsByMap = {
 // HALLOWS EVE MAP ------------------------------------------------------------------
   hallows: [
 
-// CAFETERIA
+// FAR WEST WING
+    // KITCHEN
    {  
       name: "Kitchen — Icicles",
       category: "icicles",
@@ -1944,6 +1962,8 @@ const pinsByMap = {
       img: "Coffee_spawn_hallows_cafeteria1.png"
     },
     {
+      
+    // CAFETERIA
       name: "Cafeteria — Stools",
       category: "stool",
       pos: [318, 239],
@@ -2098,7 +2118,8 @@ const pinsByMap = {
       img: "Medkit_spawn_hallows_cafeteria2.png"
     },
     {
-
+      
+    // BALCONY
       name: "Balcony — Vending Machine",
       category: "vendingmachine",
       pos: [401, 218],
@@ -2110,7 +2131,7 @@ const pinsByMap = {
       category: "flower",
       pos: [451, 216],
       text: "A Strange Flower grows here. Touching one for too long will mutate you into a <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Azarue' target='_blank' rel='noopener'>Azarue</a>.",
-      img: "Strangeflower_spawn_cafeteria1.png"
+      img: "Strangeflower_spawn_hallows_cafeteria1.png"
     },
     {
       name: "Balcony — Bottle",
@@ -2138,7 +2159,7 @@ const pinsByMap = {
       category: "flower",
       pos: [449, 470],
       text: "Strange Flowers grow here. Touching one for too long will mutate you into a <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Azarue' target='_blank' rel='noopener'>Azarue</a>.",
-      img: "Strangeflower_spawn_hallows_cafeteria2"
+      img: "Strangeflower_spawn_hallows_cafeteria2.png"
     },
     {
       name: "Balcony — Toxic Barrel",
@@ -2170,7 +2191,7 @@ const pinsByMap = {
     },
     {
       name: "Balcony — Bricks",
-      category: "toxicbarrels",
+      category: "brick",
       pos: [480, 404],
       text: "A pile of <a href='https://kaijuparadiseofficial.miraheze.org/wiki/Bricks' target='_blank' rel='noopener'>Bricks</a> against a pillar.",
       img: "Bricks_hallows_cafeteria1.png"
@@ -2382,12 +2403,12 @@ pins.forEach(loc => {
   });
 
   const imgHtml = loc.img ? `<img src="${loc.img}" alt="${loc.name}">` : "";
-  L.marker(loc.pos, { icon })
-    .bindPopup(
-      `<h3 style="margin:0 0 6px">${loc.name}</h3>${imgHtml}<p>${loc.text}</p>`,
-      { className: `popup-${loc.category}` }
-    )
-    .addTo(groups[loc.category]);
+L.marker(loc.pos, { icon })
+  .bindPopup(
+    `<h3 style="margin:0 0 6px">${loc.name}</h3>${imgHtml}<p>${loc.text}</p>`,
+    { className: `popup-${loc.category}`, minWidth: 250, maxWidth: 250 }
+  )
+  .addTo(groups[loc.category]);
 });
       new GroupedControl().addTo(map);
       new BackControl().addTo(map);
