@@ -114,7 +114,7 @@
   justify-content: safe center;
   overflow-y: auto;
   background:
-    linear-gradient(rgba(22, 22, 27, 0.78), rgba(22, 22, 27, 0.78)),
+    linear-gradient(rgba(22, 22, 27, 0.78), rgba(22, 22, 27, 0.73)),
     url("Homebackground.png") center / cover no-repeat,
     #16161b;
   color: #eee; text-align: center; padding: 20px;
@@ -137,7 +137,7 @@
 .home-buttons button {
   display: flex; flex-direction: column; align-items: center; gap: 10px;
   width: 220px;
-  background: #1e1e24; color: #eee; border: 2px solid #ff6fa5; border-radius: 12px;
+  background: #1e1e24; color: #eee; border: 2px solid var(--accent, #ff6fa5); border-radius: 12px;
   padding: 18px 14px; font: 600 19px sans-serif; cursor: pointer;
   transition: background .2s, transform .2s;
 }
@@ -147,7 +147,11 @@
   .home-buttons button { width: 150px; font-size: 16px; }
   .home-buttons button img { width: 72px; height: 72px; }
 }
-.home-buttons button:hover { background: #2c2c35; transform: translateY(-2px); }
+.home-buttons button:hover {
+  background: #2c2c35;
+  transform: translateY(-2px);
+  box-shadow: 0 0 14px var(--accent, #ff6fa5);
+}
 
 /* ---------- Map fade + back button ---------- */
 #map { opacity: 0; transition: opacity .5s ease; }
@@ -2219,9 +2223,9 @@ const pinsByMap = {
   // ---------- MAPS ----------
   // Keys must match the keys in pinsByMap above.
 const maps = {
-  main:    { label: "Main Facility", image: "3.3.7_map.png",         icon: "MainIcon.png" },
-  hallows: { label: "Hallows Eve",   image: "hallows_3.3.7_map.png", icon: "HallowsIcon2026.png" },
-  spoils:  { label: "Summer Spoils", image: "spoils_3.3.6_map.png",  icon: "SummerSpoilsIcon2026.png" }
+  main:    { label: "Main Facility", image: "3.3.7_map.png",         icon: "MainIcon.png",              color: "#42fdf9" },
+  hallows: { label: "Hallows Eve",   image: "hallows_3.3.7_map.png", icon: "HallowsIcon2026.png",       color: "#fac452" },
+  spoils:  { label: "Summer Spoils", image: "spoils_3.3.6_map.png",  icon: "SummerSpoilsIcon2026.png",  color: "#75a460" }
 };
 
   let map = null;
@@ -2451,6 +2455,7 @@ L.marker(loc.pos, { icon })
 const homeButtons = document.getElementById('homeButtons');
 for (const key in maps) {
   const b = document.createElement('button');
+b.style.setProperty('--accent', maps[key].color || '#ff6fa5');
   if (maps[key].icon) {
     const im = document.createElement('img');
     im.src = maps[key].icon;
